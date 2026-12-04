@@ -1,0 +1,21 @@
+{
+  "config": {
+    "first": "experiments/torch_5x5/latest.pt",
+    "second": "experiments/torch_5x5/initial.pt",
+    "k": 4,
+    "pairs": 30,
+    "budget": 16,
+    "seed": 913,
+    "output": "experiments/torch_duel.json"
+  },
+  "results": {
+    "wins": 13,
+    "draws": 0,
+    "losses": 47,
+    "score": 0.21666666666666667,
+    "paired_bootstrap_95": [
+      0.13333333333333333,
+      0.3
+    ]
+  }
+}

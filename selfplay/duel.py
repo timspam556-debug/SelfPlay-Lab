@@ -30,6 +30,12 @@ def duel(first,second,k,pairs,budget,seed):
     values=np.array(scores)
     resampled=values[r.integers(0,pairs,size=(10000,pairs))].mean(axis=1)
     return {**totals,"score":float(values.mean()),"paired_bootstrap_95":np.quantile(resampled,[.025,.975]).tolist()}
+def load_model(path):
+    if Path(path).suffix==".pt":
+        from .torch_model import TorchModel
+        return TorchModel.load(path)
+    return Model.load(path)
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("first");p.add_argument("second")
@@ -39,7 +45,7 @@ def main():
     p.add_argument("--seed",type=int,default=913)
     p.add_argument("--output",default="experiments/duel.json")
     a=p.parse_args()
-    result={"config":vars(a),"results":duel(Model.load(a.first),Model.load(a.second),a.k,a.pairs,a.budget,a.seed)}
+    result={"config":vars(a),"results":duel(load_model(a.first),load_model(a.second),a.k,a.pairs,a.budget,a.seed)}
     Path(a.output).write_text(json.dumps(result,indent=2)+"\n")
     print(json.dumps(result,indent=2))
 if __name__=="__main__": main()

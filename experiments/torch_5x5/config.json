@@ -1,0 +1,16 @@
+{
+  "size": 5,
+  "k": 4,
+  "iterations": 8,
+  "games": 32,
+  "simulations": 32,
+  "seed": 42,
+  "updates": 50,
+  "batch": 64,
+  "game_batch": 16,
+  "channels": 16,
+  "blocks": 2,
+  "model": "torch",
+  "device": "cpu",
+  "output": "runs/torch_5x5"
+}

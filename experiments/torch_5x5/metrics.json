@@ -1,0 +1,58 @@
+[
+  {
+    "iteration": 1,
+    "loss": 3.8413575410842897,
+    "buffer": 429,
+    "selfplay_seconds": 1.8864068130001215,
+    "games_per_second": 16.963467147951793
+  },
+  {
+    "iteration": 2,
+    "loss": 3.600078921318054,
+    "buffer": 875,
+    "selfplay_seconds": 2.00099977400032,
+    "games_per_second": 15.992005804192
+  },
+  {
+    "iteration": 3,
+    "loss": 3.5790416860580443,
+    "buffer": 1325,
+    "selfplay_seconds": 1.853319169000315,
+    "games_per_second": 17.266319010373632
+  },
+  {
+    "iteration": 4,
+    "loss": 3.5125749588012694,
+    "buffer": 1734,
+    "selfplay_seconds": 1.7505921100000705,
+    "games_per_second": 18.279529433043493
+  },
+  {
+    "iteration": 5,
+    "loss": 3.400386791229248,
+    "buffer": 2139,
+    "selfplay_seconds": 1.761471569999685,
+    "games_per_second": 18.166628712608585
+  },
+  {
+    "iteration": 6,
+    "loss": 3.32612651348114,
+    "buffer": 2524,
+    "selfplay_seconds": 1.6949867640000775,
+    "games_per_second": 18.879203472056457
+  },
+  {
+    "iteration": 7,
+    "loss": 3.2223788928985595,
+    "buffer": 2916,
+    "selfplay_seconds": 1.683216480000283,
+    "games_per_second": 19.01122070762676
+  },
+  {
+    "iteration": 8,
+    "loss": 3.1678799390792847,
+    "buffer": 3304,
+    "selfplay_seconds": 1.6210813799998505,
+    "games_per_second": 19.739909664499972
+  }
+]
