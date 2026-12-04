@@ -4,6 +4,7 @@
 #include <memory>
 #include <vector>
 #include <cstdint>
+#include <chrono>
 #ifdef _WIN32
 #define EXPORT __declspec(dllexport)
 #else
@@ -53,15 +54,19 @@ static bool expand(Node& node,const Position& s,Eval eval,double& v){
         node.edges.push_back({static_cast<int>(i),0,sum?p[i]/sum:1.0/count,0,nullptr});
     node.expanded=true;return true;
 }
-extern "C" EXPORT int spl_search(const int* board,int size,int k,int player,int last,
-                                 int simulations,double c,Eval eval,double* out){
+static int search_impl(const int* board,int size,int k,int player,int last,
+                                 int simulations,double c,Eval eval,double* out,double ms){
     try{
         if(!board||!eval||!out||size<2||size>64||k<2||k>size||simulations<1||!std::isfinite(c)||c<0||last< -1||last>=size*size||std::abs(player)!=1)return 1;
         Position start{size,k,player,last,std::vector<int>(board,board+size*size)};
         if(start.outcome()!=2)return 1;
+        const auto start_time=std::chrono::steady_clock::now();
         Node root;double v;
         if(!expand(root,start,eval,v))return 2;
+        int completed=0;
         for(int i=0;i<simulations;++i){
+            if(ms>0 && i>0 && std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start_time).count()>=ms)break;
+            ++completed;
             Position s=start;
             Node* node=&root;
             std::vector<Edge*> path;
@@ -81,9 +86,19 @@ extern "C" EXPORT int spl_search(const int* board,int size,int k,int player,int 
             for(auto it=path.rbegin();it!=path.rend();++it){v=-v;++(*it)->n;(*it)->w+=v;}
         }
         std::fill(out,out+size*size,0);
-        for(auto& e:root.edges)out[e.action]=double(e.n)/simulations;
+        for(auto& e:root.edges)out[e.action]=double(e.n)/completed;
         return 0;
     }catch(...){return 3;}
+}
+
+extern "C" EXPORT int spl_search(const int* board,int size,int k,int player,int last,
+ int simulations,double c,Eval eval,double* out){
+    return search_impl(board,size,k,player,last,simulations,c,eval,out,0);
+}
+extern "C" EXPORT int spl_search_timed(const int* board,int size,int k,int player,int last,
+ int simulations,double c,Eval eval,double* out,double ms){
+    if(!std::isfinite(ms)||ms<=0)return 1;
+    return search_impl(board,size,k,player,last,simulations,c,eval,out,ms);
 }
 
 // One leaf per independent root per iteration; callback processes all leaves.

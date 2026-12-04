@@ -55,11 +55,16 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--models", nargs="+", default=["experiments/native_gated/best.pt"])
     p.add_argument("--budget", type=int, default=64)
+    p.add_argument(
+        "--time-ms", type=float, help="Common soft wall-clock budget per move"
+    )
     p.add_argument("--alpha-ms", type=float, default=25)
     p.add_argument("--pairs", type=int, default=12)
     p.add_argument("--seed", type=int, default=91283)
     p.add_argument("--output", default="experiments/tournament.json")
     a = p.parse_args()
+    if a.pairs < 1 or (a.time_ms is not None and a.time_ms <= 0):
+        p.error("Positive pairs and time budget required")
     rng = random.Random(a.seed)
     native = NativeSearch()
     models = [load_model(path) for path in a.models]
@@ -76,14 +81,21 @@ def main():
 
     def search_agent(evaluate):
         def choose(s):
-            pi = native(s, evaluate, a.budget)
+            pi = native(
+                s,
+                evaluate,
+                a.budget if a.time_ms is None else 2**31 - 2,
+                time_ms=a.time_ms,
+            )
             return max(pi, key=pi.get)
 
         return choose
 
     agents = {f"cnn_{i}": search_agent(m.evaluate) for i, m in enumerate(models)}
     agents["rollout"] = search_agent(uniform_evaluator(random.Random(a.seed + 1)))
-    agents["alpha_beta"] = AlphaBeta(depth=8, time_ms=a.alpha_ms).choose
+    agents["alpha_beta"] = AlphaBeta(
+        depth=8, time_ms=a.time_ms if a.time_ms is not None else a.alpha_ms
+    ).choose
     rows = []
     for (n, f), (m, g) in itertools.combinations(agents.items(), 2):
         row = {"first": n, "second": m, **match(f, g, openings, a.seed)}

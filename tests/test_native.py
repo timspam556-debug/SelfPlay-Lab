@@ -40,6 +40,19 @@ class NativeTests(unittest.TestCase):
             self.native(s, uniform_evaluator(random.Random(42)), 64),
         )
 
+    def test_timed_search(self):
+        s = State(5, 4)
+        model = Model(5)
+        self.assertEqual(
+            self.native(s, model.evaluate, 8),
+            self.native(s, model.evaluate, 8, time_ms=10000),
+        )
+        policy = self.native(s, model.evaluate, 100000, time_ms=0.001)
+        self.assertAlmostEqual(sum(policy.values()), 1)
+        self.assertEqual(set(policy), set(s.legal()))
+        with self.assertRaises(ValueError):
+            self.native(s, model.evaluate, 8, time_ms=0)
+
     def test_callback_error(self):
         def bad(s):
             raise RuntimeError("test")

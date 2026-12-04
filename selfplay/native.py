@@ -42,7 +42,9 @@ class NativeSearch:
         ]
         self.fn.restype = ct.c_int
 
-    def __call__(self, state, evaluate, simulations=128, c=1.5, noise=None):
+    def __call__(
+        self, state, evaluate, simulations=128, c=1.5, noise=None, *, time_ms=None
+    ):
         if state.outcome() is not None or not 1 <= simulations <= 2**31 - 2:
             raise ValueError("Invalid search state or budget")
         n = state.size**2
@@ -86,7 +88,14 @@ class NativeSearch:
                 errors.append(e)
                 return 1
 
-        status = self.fn(
+        fn = self.fn
+        extra = ()
+        if time_ms is not None:
+            fn = self.lib.spl_search_timed
+            fn.argtypes = self.fn.argtypes + [ct.c_double]
+            fn.restype = ct.c_int
+            extra = (time_ms,)
+        status = fn(
             board,
             state.size,
             state.k,
@@ -96,6 +105,7 @@ class NativeSearch:
             c,
             callback,
             out,
+            *extra,
         )
         if errors:
             raise errors[0]
