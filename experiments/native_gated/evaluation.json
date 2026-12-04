@@ -1,0 +1,72 @@
+{
+  "config": {
+    "candidate": "experiments/native_gated/best.pt",
+    "baseline": "experiments/native_gated/initial.pt",
+    "k": 4,
+    "pairs": 50,
+    "budgets": [
+      16,
+      64,
+      128
+    ],
+    "seed": 98321,
+    "backend": "native",
+    "output": "experiments/native_gated/evaluation.json"
+  },
+  "results": [
+    {
+      "opponent": "initial",
+      "budget": 16,
+      "seconds": 0.5386727430000064,
+      "wins": 21,
+      "draws": 0,
+      "losses": 79,
+      "score": 0.21
+    },
+    {
+      "opponent": "rollout",
+      "budget": 16,
+      "seconds": 0.9025973279999562,
+      "wins": 44,
+      "draws": 2,
+      "losses": 54,
+      "score": 0.45
+    },
+    {
+      "opponent": "initial",
+      "budget": 64,
+      "seconds": 2.0115739450002366,
+      "wins": 96,
+      "draws": 0,
+      "losses": 4,
+      "score": 0.96
+    },
+    {
+      "opponent": "rollout",
+      "budget": 64,
+      "seconds": 3.553589837000345,
+      "wins": 77,
+      "draws": 1,
+      "losses": 22,
+      "score": 0.775
+    },
+    {
+      "opponent": "initial",
+      "budget": 128,
+      "seconds": 3.5454625100001067,
+      "wins": 97,
+      "draws": 0,
+      "losses": 3,
+      "score": 0.97
+    },
+    {
+      "opponent": "rollout",
+      "budget": 128,
+      "seconds": 5.74514686800012,
+      "wins": 75,
+      "draws": 3,
+      "losses": 22,
+      "score": 0.765
+    }
+  ]
+}

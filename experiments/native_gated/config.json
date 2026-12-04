@@ -1,0 +1,20 @@
+{
+  "size": 5,
+  "k": 4,
+  "iterations": 20,
+  "games": 64,
+  "simulations": 64,
+  "seed": 42,
+  "updates": 70,
+  "batch": 64,
+  "game_batch": 32,
+  "channels": 16,
+  "blocks": 2,
+  "model": "torch",
+  "device": "cpu",
+  "output": "runs/native_gated",
+  "temperature_moves": 6,
+  "gate_pairs": 12,
+  "gate_threshold": 0.55,
+  "backend": "native"
+}

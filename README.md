@@ -166,3 +166,61 @@ A three-iteration gated smoke run (96 games) rejected the first candidate
 (8/16 points) and promoted the next two (9/16 each). This confirms the
 selection mechanism operates; it does not establish out-of-sample improvement.
 See [gated run](experiments/gated).
+
+## Milestone 5: native batched search and resumable training
+
+The native C++ backend now advances independent trees in lockstep and sends
+all pending leaves through one Python callback. Use `--backend native` in
+`selfplay.batch_train`. The separate Python backend is retained as a reference.
+
+| Concurrent games | Python (games/s) | Native (games/s) | Speedup |
+|---:|---:|---:|---:|
+| 4 | 13.56 | 16.53 | 1.22× |
+| 16 | 23.29 | 35.23 | 1.51× |
+| 32 | 28.63 | 52.79 | 1.84× |
+
+Median of three runs, same CNN weights, seeds and 32 simulations per move.
+All generated state, policy and value targets matched exactly in this workload.
+See `python -m selfplay.batch_perf` and [raw measurements](experiments/native_batch.json).
+
+PyTorch training now atomically saves a full training state to
+`runs/<run>/training.pt`, including optimizer, replay buffer, RNG state,
+champion and iteration history. Resume with the same settings and a larger
+total iteration count, for example:
+
+```sh
+python -m selfplay.batch_train --backend native --iterations 2 --output runs/resume
+python -m selfplay.batch_train --backend native --iterations 4 --output runs/resume --resume runs/resume/training.pt
+```
+
+CPU continuation was verified against uninterrupted training with exact
+parameter equality. GPU determinism depends on the device and operations;
+it has not been verified. Full training checkpoints can be large and are
+not included in the repository.
+
+### Longer native CNN training run
+
+A single-seed, 20-iteration experiment generated 1,280 games and 15,120
+positions at 64 simulations per move, using candidate promotion and six
+exploratory moves. The best checkpoint was promoted at iteration 18.
+Independent evaluation used 50 paired random openings per configuration,
+distinct from promotion seeds (not a guaranteed disjoint position set).
+
+| Simulations | Score vs initial CNN | Score vs rollout MCTS |
+|---:|---:|---:|
+| 16 | 21% | 45% |
+| 64 | 96% | 77.5% |
+| 128 | 97% | 76.5% |
+
+Score counts a draw as half a point. This establishes improvement in
+this run at the training search budget, but highlights a substantial
+low-budget regression. Simulation counts are matched, not wall-clock
+time; rollout and CNN evaluations have different costs. Multiple training
+seeds and larger boards are needed before broader conclusions.
+
+```sh
+python -m selfplay.batch_train --backend native --size 5 --k 4 --iterations 20 --games 64 --simulations 64 --updates 70 --channels 16 --blocks 2 --game-batch 32 --gate-pairs 12 --temperature-moves 6 --output runs/native_gated
+python -m selfplay.evaluate runs/native_gated/best.pt runs/native_gated/initial.pt --pairs 50 --budgets 16 64 128
+```
+
+Artifacts: [native gated run](experiments/native_gated).
