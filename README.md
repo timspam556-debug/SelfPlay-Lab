@@ -53,6 +53,10 @@ current player's perspective. PUCT refines the policy using search, and
 the resulting normalized visit counts become soft training targets.
 
 ## Results
+ 
+![Learning curves and strength across search budgets](docs/results.svg)
+
+Regenerate with `python -m pip install matplotlib` and `python scripts/plot_results.py`.
 
 ### Strength at fixed computation budget
 
@@ -194,3 +198,37 @@ Artifacts: [mixed](experiments/mixed), [fixed](experiments/fixed60),
 The local arena now includes alpha-beta and uses native search when built.
 An optional tactical guard is available as a separate rule-based module;
 it must not be conflated with learned performance.
+
+### Matched wall-clock tournament
+
+Each agent received the same soft 25 ms target per move, with 16 paired
+openings (32 games per matchup). The native PUCT tree stays intact until
+its deadline; one indivisible simulation may overrun the target.
+
+| Opponent | CNN score | Paired bootstrap 95% interval | CNN / opponent median ms |
+|---|---:|---:|---:|
+| Rollout MCTS | 53.1% | 37.5–68.8% | 25.24 / 25.11 |
+| Alpha-beta | 18.8% | 7.8–31.3% | 25.27 / 25.18 |
+
+The interval against rollout includes 50%; superiority under equal time
+is not established. Alpha-beta remains clearly stronger on this setup.
+
+```sh
+python -m selfplay.tournament --time-ms 25 --pairs 16 --output experiments/timed_tournament.json
+```
+
+See [raw results](experiments/timed_tournament.json).
+
+### Longer GPU experiments
+
+After building the native library and installing CUDA-enabled PyTorch:
+
+```sh
+python scripts/train_gpu.py --preset 5x5 --output runs/gpu_5x5
+python scripts/train_gpu.py --preset 9x9 --output runs/gpu_9x9
+python scripts/train_gpu.py --preset 9x9 --output runs/gpu_9x9 --resume runs/gpu_9x9/training.pt --iterations 200
+```
+
+These are proposed training budgets, not measured GPU results. CUDA is
+checked before launching. The launcher can be verified without CUDA using
+`python scripts/train_gpu.py --preset smoke --output runs/release_smoke`.
