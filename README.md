@@ -121,3 +121,48 @@ smoke run verifies the integrated native/parallel path; no claim of
 improved playing strength on this board is made.
 The current implementation transfers model weights to each task; batched
 GPU inference and shared-memory model snapshots remain future work.
+
+## Milestone 4: residual CNN and batched self-play
+
+Install the optional PyTorch dependency (CPU or CUDA build as appropriate).
+The batch backend interleaves independent search trees, evaluating one leaf
+per unfinished tree in a single network call. It does not batch leaves
+within a single tree or use the native C++ search yet.
+
+```sh
+pip install -r requirements-torch.txt
+python -m selfplay.batch_train --size 5 --k 4 --iterations 8 --games 32 --simulations 32 --updates 50 --channels 16 --blocks 2 --game-batch 16 --output runs/torch_5x5
+python -m selfplay.batch_benchmark runs/torch_5x5/initial.pt runs/torch_5x5/latest.pt
+python -m selfplay.duel runs/torch_5x5/latest.pt runs/torch_5x5/initial.pt --k 4 --pairs 30 --budget 16 --output runs/torch_5x5/duel.json
+```
+
+On CPU (PyTorch 2.5.1, one OpenMP thread), the same 16-game workload
+generated 203 positions in each configuration:
+
+| Parallel game batch | Games/s |
+|---:|---:|
+| 1 | 11.47 |
+| 4 | 17.93 |
+| 16 | 32.37 |
+
+The observed throughput gain was 2.82×. This is a single timed trial, not
+a GPU benchmark. CUDA support is available but untested here.
+
+**Negative result:** after 256 self-play games, the CNN improved policy-only
+tactical accuracy from 17% to 26%, but at 32 simulations accuracy declined
+from 83% to 77%. In 60 paired-opening games at 16 simulations it won 13 and
+lost 47 (21.7% score). Lower training loss does not imply stronger play.
+The tactical benchmark tests immediate wins and unique blocks, not optimal
+long-term strategy. Raw results and both checkpoints are retained.
+
+The training interface now supports an optional candidate-promotion gate
+(`--gate-pairs 8 --gate-threshold .55`) and greedy move selection after a
+configurable number of exploratory moves (`--temperature-moves 6`).
+The best checkpoint is replaced only when the candidate meets the
+configured arena score threshold; small gates are screening tests, not
+statistical proof. Candidate training continues even when promotion fails.
+
+A three-iteration gated smoke run (96 games) rejected the first candidate
+(8/16 points) and promoted the next two (9/16 each). This confirms the
+selection mechanism operates; it does not establish out-of-sample improvement.
+See [gated run](experiments/gated).

@@ -1,0 +1,44 @@
+[
+  {
+    "iteration": 1,
+    "loss": 3.708617534637451,
+    "buffer": 425,
+    "selfplay_seconds": 1.9724794730000212,
+    "games_per_second": 16.223236002212964,
+    "gate": {
+      "wins": 8,
+      "draws": 0,
+      "losses": 8,
+      "score": 0.5
+    },
+    "promoted": false
+  },
+  {
+    "iteration": 2,
+    "loss": 3.6701925706863405,
+    "buffer": 858,
+    "selfplay_seconds": 1.853004028000214,
+    "games_per_second": 17.269255498885673,
+    "gate": {
+      "wins": 9,
+      "draws": 0,
+      "losses": 7,
+      "score": 0.5625
+    },
+    "promoted": true
+  },
+  {
+    "iteration": 3,
+    "loss": 3.61073043346405,
+    "buffer": 1307,
+    "selfplay_seconds": 1.9912325610002881,
+    "games_per_second": 16.07044833774962,
+    "gate": {
+      "wins": 9,
+      "draws": 0,
+      "losses": 7,
+      "score": 0.5625
+    },
+    "promoted": true
+  }
+]

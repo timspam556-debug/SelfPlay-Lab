@@ -1,0 +1,19 @@
+{
+  "size": 5,
+  "k": 4,
+  "iterations": 3,
+  "games": 32,
+  "simulations": 32,
+  "seed": 42,
+  "updates": 50,
+  "batch": 64,
+  "game_batch": 16,
+  "channels": 16,
+  "blocks": 2,
+  "model": "torch",
+  "device": "cpu",
+  "output": "runs/gated",
+  "temperature_moves": 6,
+  "gate_pairs": 8,
+  "gate_threshold": 0.55
+}
