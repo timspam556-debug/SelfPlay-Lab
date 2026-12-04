@@ -1,0 +1,23 @@
+[
+  {
+    "iteration": 1,
+    "loss": 5.052035713195801,
+    "buffer": 587,
+    "selfplay_seconds": 2.5063220490001186,
+    "games_per_second": 6.383856378865238
+  },
+  {
+    "iteration": 2,
+    "loss": 4.9885178565979,
+    "buffer": 990,
+    "selfplay_seconds": 1.9689807419999852,
+    "games_per_second": 8.126031737490768
+  },
+  {
+    "iteration": 3,
+    "loss": 4.9773688316345215,
+    "buffer": 1493,
+    "selfplay_seconds": 2.86432996800022,
+    "games_per_second": 5.585948608836666
+  }
+]

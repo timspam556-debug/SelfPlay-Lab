@@ -1,0 +1,21 @@
+{
+  "size": 9,
+  "k": 5,
+  "iterations": 3,
+  "games": 16,
+  "simulations": 32,
+  "seed": 42,
+  "updates": 30,
+  "batch": 64,
+  "game_batch": 16,
+  "channels": 16,
+  "blocks": 2,
+  "model": "torch",
+  "device": "cpu",
+  "output": "runs/9x9_smoke",
+  "temperature_moves": 8,
+  "gate_pairs": 0,
+  "gate_threshold": 0.55,
+  "backend": "native",
+  "resume": null
+}

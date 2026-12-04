@@ -127,3 +127,35 @@ guaranteed to find optimal moves, and the value estimate is not calibrated.
 Game openings can overlap training experience; results do not establish
 out-of-distribution generalization. Low-budget robustness and larger board
 strength require further work.
+
+### Replication and approximate latency matching
+
+The second independent training seed (123) used the same training budget
+and generated 16,164 positions. Scores at 64 simulations:
+
+| Training seed | vs initial CNN | vs rollout MCTS |
+|---:|---:|---:|
+| 42 | 96% | 77.5% |
+| 123 | 94% | 80% |
+
+Both seeds show a low-budget regression (16 simulations), so the finding
+is not limited to a single initialization. Two seeds are still insufficient
+for a precise estimate of training variance.
+
+Approximate single-position latency calibration matched CNN PUCT at 64
+simulations (23.36 ms median) to rollout MCTS at 256 (19.20 ms median).
+The CNN scored 67.5% across 60 paired-opening games. This is not strictly
+equal compute or a hard time limit; calibration ran with concurrent work
+on the same host and the CNN had a roughly 22% larger median latency.
+
+A 9×9 connect-five smoke run generated 48 games and 1,493 positions,
+verifying execution on a larger action space; it does not establish
+playing strength.
+
+Raw results: [seed 42](experiments/native_gated),
+[seed 123](experiments/replication), [latency calibration](experiments/compute_eval.json),
+[9×9 smoke run](experiments/9x9_smoke).
+
+Reproduce the second run by adding `--seed 123` to the training command
+above and changing the output directory. Run `python -m selfplay.compute_eval`
+for the approximate latency comparison.

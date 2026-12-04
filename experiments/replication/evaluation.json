@@ -1,0 +1,72 @@
+{
+  "config": {
+    "candidate": "experiments/replication/best.pt",
+    "baseline": "experiments/replication/initial.pt",
+    "k": 4,
+    "pairs": 50,
+    "budgets": [
+      16,
+      64,
+      128
+    ],
+    "seed": 98321,
+    "backend": "native",
+    "output": "experiments/replication/evaluation.json"
+  },
+  "results": [
+    {
+      "opponent": "initial",
+      "budget": 16,
+      "seconds": 0.5490452770000047,
+      "wins": 25,
+      "draws": 0,
+      "losses": 75,
+      "score": 0.25
+    },
+    {
+      "opponent": "rollout",
+      "budget": 16,
+      "seconds": 0.9102270439998392,
+      "wins": 43,
+      "draws": 0,
+      "losses": 57,
+      "score": 0.43
+    },
+    {
+      "opponent": "initial",
+      "budget": 64,
+      "seconds": 2.3657889710002564,
+      "wins": 94,
+      "draws": 0,
+      "losses": 6,
+      "score": 0.94
+    },
+    {
+      "opponent": "rollout",
+      "budget": 64,
+      "seconds": 3.2309402430000773,
+      "wins": 79,
+      "draws": 2,
+      "losses": 19,
+      "score": 0.8
+    },
+    {
+      "opponent": "initial",
+      "budget": 128,
+      "seconds": 4.454189995999968,
+      "wins": 97,
+      "draws": 1,
+      "losses": 2,
+      "score": 0.975
+    },
+    {
+      "opponent": "rollout",
+      "budget": 128,
+      "seconds": 6.491896440000346,
+      "wins": 75,
+      "draws": 6,
+      "losses": 19,
+      "score": 0.78
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "config": {
+    "model": "experiments/native_gated/best.pt",
+    "output": "experiments/compute_eval.json"
+  },
+  "median_ms": {
+    "cnn": {
+      "16": 6.4060589998007345,
+      "32": 12.112580500115655,
+      "64": 23.35703349990581,
+      "128": 47.157059500023024,
+      "256": 95.57673249969412,
+      "512": 181.9743109999763
+    },
+    "rollout": {
+      "16": 1.4317254997422424,
+      "32": 2.57697899996856,
+      "64": 5.189650999909645,
+      "128": 9.501616999841644,
+      "256": 19.202886999892144,
+      "512": 33.6991050000961
+    }
+  },
+  "cnn_budget": 64,
+  "rollout_budget": 256,
+  "cnn_median_ms": 23.35703349990581,
+  "rollout_median_ms": 19.202886999892144,
+  "result": {
+    "wins": 38,
+    "draws": 5,
+    "losses": 17,
+    "score": 0.675
+  },
+  "note": "Approximate median-latency matching on calibration positions, not a hard time limit."
+}
