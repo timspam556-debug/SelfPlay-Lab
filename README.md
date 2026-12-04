@@ -159,3 +159,38 @@ Raw results: [seed 42](experiments/native_gated),
 Reproduce the second run by adding `--seed 123` to the training command
 above and changing the output directory. Run `python -m selfplay.compute_eval`
 for the approximate latency comparison.
+
+## Review follow-up
+
+The stronger baseline now includes iterative-deepening alpha-beta, threat
+evaluation, Zobrist-keyed transpositions and move ordering. In a small
+16-game comparison, the original trained CNN scored only 12.5% against
+alpha-beta (25 ms target; actual median 25.19 ms vs CNN 22.95 ms).
+The result motivates stronger search rather than claims of optimal play.
+The tournament tool reports paired bootstrap intervals and latency
+percentiles. Its timing is host-dependent and the time target is soft.
+
+```sh
+python -m selfplay.tournament --models experiments/native_gated/best.pt experiments/mixed/best.pt --pairs 8 --budget 64 --alpha-ms 25
+```
+
+A pilot mixed-budget experiment (16/32/64/128) and fixed-budget control
+(60 simulations) each generated 256 games. The mixed model scored
+48.5%, 30%, 22.5% and 24% against the fixed model at 16, 32, 64
+and 128 simulations respectively. Actual self-play work differed:
+245,856 versus 175,860 simulations because game lengths differed.
+This is **not a controlled equal-total-compute comparison**, and the
+pilot does not establish an advantage for mixing budgets. The comparison
+JSON uses the legacy label "initial" for the supplied fixed checkpoint.
+
+A larger 9×9 connect-five CPU run generated 144 games and 4,691
+positions. No candidate passed the promotion gate; the best checkpoint
+remained the initial network. Larger action spaces require substantially
+more search and training, ideally on GPU. Use the same training command
+with `--size 9 --k 5 --device cuda` on a CUDA-capable host.
+
+Artifacts: [mixed](experiments/mixed), [fixed](experiments/fixed60),
+[tournament](experiments/tournament.json), [larger board](experiments/9x9_extended).
+The local arena now includes alpha-beta and uses native search when built.
+An optional tactical guard is available as a separate rule-based module;
+it must not be conflated with learned performance.

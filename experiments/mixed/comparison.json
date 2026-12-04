@@ -1,0 +1,91 @@
+{
+  "config": {
+    "candidate": "experiments/mixed/best.pt",
+    "baseline": "experiments/fixed60/best.pt",
+    "k": 4,
+    "pairs": 50,
+    "budgets": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "seed": 98321,
+    "backend": "native",
+    "output": "experiments/mixed/comparison.json"
+  },
+  "results": [
+    {
+      "opponent": "initial",
+      "budget": 16,
+      "seconds": 0.8244976679998217,
+      "wins": 48,
+      "draws": 1,
+      "losses": 51,
+      "score": 0.485
+    },
+    {
+      "opponent": "rollout",
+      "budget": 16,
+      "seconds": 1.2201024129999496,
+      "wins": 42,
+      "draws": 0,
+      "losses": 58,
+      "score": 0.42
+    },
+    {
+      "opponent": "initial",
+      "budget": 32,
+      "seconds": 1.3869649769994794,
+      "wins": 28,
+      "draws": 4,
+      "losses": 68,
+      "score": 0.3
+    },
+    {
+      "opponent": "rollout",
+      "budget": 32,
+      "seconds": 2.2578307399999176,
+      "wins": 54,
+      "draws": 0,
+      "losses": 46,
+      "score": 0.54
+    },
+    {
+      "opponent": "initial",
+      "budget": 64,
+      "seconds": 2.3560715869998603,
+      "wins": 22,
+      "draws": 1,
+      "losses": 77,
+      "score": 0.225
+    },
+    {
+      "opponent": "rollout",
+      "budget": 64,
+      "seconds": 4.704373049000424,
+      "wins": 51,
+      "draws": 3,
+      "losses": 46,
+      "score": 0.525
+    },
+    {
+      "opponent": "initial",
+      "budget": 128,
+      "seconds": 7.603056390000347,
+      "wins": 22,
+      "draws": 4,
+      "losses": 74,
+      "score": 0.24
+    },
+    {
+      "opponent": "rollout",
+      "budget": 128,
+      "seconds": 11.843717681999806,
+      "wins": 47,
+      "draws": 5,
+      "losses": 48,
+      "score": 0.495
+    }
+  ]
+}

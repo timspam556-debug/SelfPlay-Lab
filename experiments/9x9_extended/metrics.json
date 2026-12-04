@@ -1,0 +1,98 @@
+[
+  {
+    "iteration": 1,
+    "loss": 5.0037955379486085,
+    "buffer": 726,
+    "selfplay_seconds": 5.787176282000473,
+    "games_per_second": 4.147100214425097,
+    "positions_generated": 726,
+    "search_simulations": 34848,
+    "gate": {
+      "wins": 1,
+      "draws": 0,
+      "losses": 11,
+      "score": 0.08333333333333333
+    },
+    "promoted": false
+  },
+  {
+    "iteration": 2,
+    "loss": 4.841250667572021,
+    "buffer": 1502,
+    "selfplay_seconds": 5.740658603000156,
+    "games_per_second": 4.18070497825062,
+    "positions_generated": 776,
+    "search_simulations": 37248,
+    "gate": {
+      "wins": 3,
+      "draws": 0,
+      "losses": 9,
+      "score": 0.25
+    },
+    "promoted": false
+  },
+  {
+    "iteration": 3,
+    "loss": 4.946608390808105,
+    "buffer": 2347,
+    "selfplay_seconds": 6.426437635999719,
+    "games_per_second": 3.7345729250613786,
+    "positions_generated": 845,
+    "search_simulations": 40560,
+    "gate": {
+      "wins": 0,
+      "draws": 0,
+      "losses": 12,
+      "score": 0.0
+    },
+    "promoted": false
+  },
+  {
+    "iteration": 4,
+    "loss": 4.958189039230347,
+    "buffer": 3111,
+    "selfplay_seconds": 6.3949210999999195,
+    "games_per_second": 3.7529782814678203,
+    "positions_generated": 764,
+    "search_simulations": 36672,
+    "gate": {
+      "wins": 1,
+      "draws": 0,
+      "losses": 11,
+      "score": 0.08333333333333333
+    },
+    "promoted": false
+  },
+  {
+    "iteration": 5,
+    "loss": 4.968290958404541,
+    "buffer": 3879,
+    "selfplay_seconds": 8.23623381499965,
+    "games_per_second": 2.913953214428143,
+    "positions_generated": 768,
+    "search_simulations": 36864,
+    "gate": {
+      "wins": 1,
+      "draws": 0,
+      "losses": 11,
+      "score": 0.08333333333333333
+    },
+    "promoted": false
+  },
+  {
+    "iteration": 6,
+    "loss": 4.994743700027466,
+    "buffer": 4691,
+    "selfplay_seconds": 5.908302539999568,
+    "games_per_second": 4.062080409308518,
+    "positions_generated": 812,
+    "search_simulations": 38976,
+    "gate": {
+      "wins": 0,
+      "draws": 0,
+      "losses": 12,
+      "score": 0.0
+    },
+    "promoted": false
+  }
+]
