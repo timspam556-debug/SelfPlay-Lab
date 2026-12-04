@@ -19,6 +19,10 @@ def analyze(model,moves,budget,agent="trained",seed=42):
     policy,value=model.evaluate(s)
     if agent=="trained":pi=search(s,model.evaluate,budget)
     elif agent=="rollout":pi=search(s,uniform_evaluator(random.Random(seed)),budget)
+    elif agent=="alpha":
+        from .alphabeta import AlphaBeta
+        move=AlphaBeta(depth=8,time_ms=50).choose(s)
+        pi={a:float(a==move) for a in s.legal()}
     elif agent=="policy":pi=policy
     else:raise ValueError("Unknown agent")
     result.update({"policy":policy,"visits":pi,"value":value,"move":max(pi,key=pi.get),

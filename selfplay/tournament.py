@@ -1,0 +1,68 @@
+"""Paired-opening tournament with score intervals and decision latency statistics."""
+import argparse
+import itertools
+import json
+import random
+import time
+from pathlib import Path
+import numpy as np
+from .alphabeta import AlphaBeta
+from .duel import load_model
+from .game import State
+from .native import NativeSearch
+from .search import uniform_evaluator
+
+def match(first,second,openings,seed):
+    scores=[];outcomes=[];latencies=[[],[]]
+    for opening in openings:
+        pair=[]
+        for sign in (1,-1):
+            s=opening
+            while s.outcome() is None:
+                index=int(s.player!=sign)
+                agent=(first,second)[index]
+                start=time.perf_counter()
+                move=agent(s)
+                latencies[index].append(1000*(time.perf_counter()-start))
+                s=s.play(move)
+            z=s.outcome()*sign
+            outcomes.append(z);pair.append((z+1)/2)
+        scores.append(sum(pair)/2)
+    values=np.asarray(scores);rng=np.random.default_rng(seed)
+    samples=values[rng.integers(0,len(values),(5000,len(values)))].mean(1)
+    return {"wins":outcomes.count(1),"draws":outcomes.count(0),"losses":outcomes.count(-1),
+            "score":float(values.mean()),"paired_bootstrap_95":np.quantile(samples,[.025,.975]).tolist(),
+            "latency_ms":[dict(zip(("p50","p95","p99"),np.percentile(v,[50,95,99]).tolist())) for v in latencies]}
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("--models",nargs="+",default=["experiments/native_gated/best.pt"])
+    p.add_argument("--budget",type=int,default=64)
+    p.add_argument("--alpha-ms",type=float,default=25)
+    p.add_argument("--pairs",type=int,default=12)
+    p.add_argument("--seed",type=int,default=91283)
+    p.add_argument("--output",default="experiments/tournament.json")
+    a=p.parse_args()
+    rng=random.Random(a.seed);native=NativeSearch()
+    models=[load_model(path) for path in a.models]
+    size=models[0].size;k=4 if size==5 else 5
+    if any(m.size!=size for m in models):p.error("Model sizes differ")
+    openings=[]
+    for _ in range(a.pairs):
+        s=State(size,k)
+        for _ in range(2):s=s.play(rng.choice(s.legal()))
+        openings.append(s)
+    def search_agent(evaluate):
+        def choose(s):
+            pi=native(s,evaluate,a.budget)
+            return max(pi,key=pi.get)
+        return choose
+    agents={f"cnn_{i}":search_agent(m.evaluate) for i,m in enumerate(models)}
+    agents["rollout"]=search_agent(uniform_evaluator(random.Random(a.seed+1)))
+    agents["alpha_beta"]=AlphaBeta(depth=8,time_ms=a.alpha_ms).choose
+    rows=[]
+    for (n,f),(m,g) in itertools.combinations(agents.items(),2):
+        row={"first":n,"second":m,**match(f,g,openings,a.seed)}
+        rows.append(row);print(json.dumps(row),flush=True)
+    Path(a.output).write_text(json.dumps({"config":vars(a),"results":rows},indent=2))
+if __name__=="__main__":main()
