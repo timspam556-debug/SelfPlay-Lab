@@ -23,3 +23,11 @@ class Tests(unittest.TestCase):
     def test_arena(self):
         self.assertEqual(sum(arena(minimax,minimax,2,3,3).values()),2)
 if __name__=="__main__": unittest.main()
+
+class ValidationTests(unittest.TestCase):
+    def test_malformed_states(self):
+        for kwargs in [{"board":(0,)},{"player":0},{"last":999},{"board":[0]*25},{"board":(1,)*25},{"last":0}]:
+            with self.subTest(kwargs=kwargs),self.assertRaises(ValueError):
+                State(**kwargs)
+    def test_noninteger_move(self):
+        with self.assertRaises(ValueError):State().play(True)
