@@ -1,0 +1,30 @@
+[
+  {
+    "iteration": 0,
+    "vs_random": {
+      "wins": 9,
+      "draws": 0,
+      "losses": 1
+    }
+  },
+  {
+    "iteration": 1,
+    "loss": 3.7937753505213103,
+    "buffer": 220,
+    "vs_random": {
+      "wins": 9,
+      "draws": 0,
+      "losses": 1
+    }
+  },
+  {
+    "iteration": 2,
+    "loss": 3.7523609579305974,
+    "buffer": 459,
+    "vs_random": {
+      "wins": 9,
+      "draws": 0,
+      "losses": 1
+    }
+  }
+]

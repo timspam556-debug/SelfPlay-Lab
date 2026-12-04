@@ -1,0 +1,77 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "config": {
+    "positions": 30,
+    "repeats": 3,
+    "output": "experiments/native_performance.json"
+  },
+  "results": [
+    {
+      "size": 3,
+      "k": 3,
+      "simulations": 32,
+      "measurements_per_backend": 90,
+      "median_ms": {
+        "python": 1.2001995,
+        "native": 0.710296
+      },
+      "speedup": 1.689717385428047
+    },
+    {
+      "size": 3,
+      "k": 3,
+      "simulations": 128,
+      "measurements_per_backend": 90,
+      "median_ms": {
+        "python": 3.0659609999999997,
+        "native": 1.0938175
+      },
+      "speedup": 2.802991358247605
+    },
+    {
+      "size": 5,
+      "k": 4,
+      "simulations": 32,
+      "measurements_per_backend": 90,
+      "median_ms": {
+        "python": 1.8701365,
+        "native": 1.066879
+      },
+      "speedup": 1.7529040312912714
+    },
+    {
+      "size": 5,
+      "k": 4,
+      "simulations": 128,
+      "measurements_per_backend": 90,
+      "median_ms": {
+        "python": 8.3770305,
+        "native": 4.061393499999999
+      },
+      "speedup": 2.062600065716361
+    },
+    {
+      "size": 9,
+      "k": 5,
+      "simulations": 32,
+      "measurements_per_backend": 90,
+      "median_ms": {
+        "python": 4.2904355,
+        "native": 1.8037675
+      },
+      "speedup": 2.3785967426511454
+    },
+    {
+      "size": 9,
+      "k": 5,
+      "simulations": 128,
+      "measurements_per_backend": 90,
+      "median_ms": {
+        "python": 16.899373,
+        "native": 6.522475
+      },
+      "speedup": 2.590944848389607
+    }
+  ]
+}

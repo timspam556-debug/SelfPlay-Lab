@@ -80,3 +80,44 @@ python -m selfplay.duel runs/augmented/latest.npz runs/augmented/initial.npz --p
 Recorded artifacts: [oracle benchmark](experiments/oracle_augmented.json),
 [paired tournament](experiments/duel.json), [training run](experiments/augmented).
 Latency values are specific to the measurement host.
+
+## Milestone 3: native search and deterministic parallel self-play
+
+The optional C++17 backend implements board transitions, terminal detection,
+PUCT selection, expansion and backup. A C ABI connects it to Python via
+ctypes; the policy/value evaluator remains interchangeable. Tests compare
+complete visit distributions against the reference backend, including
+root exploration noise and random rollouts.
+
+Build and run:
+
+```sh
+cmake -S native -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+python -m unittest discover -s tests -v
+python -m selfplay.performance
+python -m selfplay.train --backend native --workers 2 --size 5 --k 4 --iterations 2 --games 16 --simulations 32 --updates 20 --eval-games 10 --augment --output runs/native_parallel
+```
+
+On Linux without CMake, build using
+`mkdir -p build && g++ -std=c++17 -O3 -shared -fPIC native/search.cpp -o build/libselfplay_native.so`.
+For benchmarking on Linux, set `OPENBLAS_NUM_THREADS=1` before running.
+
+| Board | Simulations | Python median | C++ median | Speedup |
+|---|---:|---:|---:|---:|
+| 3×3 | 32 | 1.20 ms | 0.71 ms | 1.69× |
+| 3×3 | 128 | 3.07 ms | 1.09 ms | 2.80× |
+| 5×5 | 128 | 8.38 ms | 4.06 ms | 2.06× |
+| 9×9 | 128 | 16.90 ms | 6.52 ms | 2.59× |
+
+Each configuration has 90 timings per backend on the same positions and
+weights. Visit distributions were checked before timing; hardware results
+are not universal. See [raw performance results](experiments/native_performance.json).
+
+Parallel self-play uses spawned worker processes, fixed per-game seeds,
+and iteration-local model snapshots. Results are returned in seed order,
+so worker count does not change the generated training data. A 5×5 training
+smoke run verifies the integrated native/parallel path; no claim of
+improved playing strength on this board is made.
+The current implementation transfers model weights to each task; batched
+GPU inference and shared-memory model snapshots remain future work.

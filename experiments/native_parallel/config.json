@@ -1,0 +1,16 @@
+{
+  "size": 5,
+  "k": 4,
+  "iterations": 2,
+  "games": 16,
+  "simulations": 32,
+  "seed": 42,
+  "updates": 20,
+  "batch": 64,
+  "capacity": 10000,
+  "eval_games": 10,
+  "output": "runs/native_parallel",
+  "augment": true,
+  "backend": "native",
+  "workers": 2
+}
