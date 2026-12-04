@@ -1,5 +1,5 @@
 """Train policy/value networks with independent games and batched leaf evaluation."""
-import argparse,json,random,time
+import argparse,json,random,time,copy
 from collections import deque
 from pathlib import Path
 import numpy as np
@@ -8,7 +8,7 @@ from .model import Model
 from .augment import augment
 from .batched import batch_search
 
-def generate(model,size,k,budget,seeds):
+def generate(model,size,k,budget,seeds,temperature_moves=None):
     rng=[random.Random(s) for s in seeds]
     states=[State(size,k) for _ in seeds]
     history=[[] for _ in seeds]
@@ -21,7 +21,8 @@ def generate(model,size,k,budget,seeds):
             t=np.zeros(size**2)
             for a,p in pi.items():t[a]=p
             history[i].append((model.encode(s),np.array(s.board)==0,t,s.player))
-            states[i]=s.play(rng[i].choices(list(pi),weights=list(pi.values()))[0])
+            move=(max(pi,key=pi.get) if temperature_moves is not None and len(history[i])>temperature_moves else rng[i].choices(list(pi),weights=list(pi.values()))[0])
+            states[i]=s.play(move)
         active=[i for i in active if states[i].outcome() is None]
     return [[(x,m,p,z*states[i].outcome()) for x,m,p,z in h] for i,h in enumerate(history)]
 
@@ -32,7 +33,11 @@ def main():
     p.add_argument("--model",choices=["numpy","torch"],default="torch")
     p.add_argument("--device",default="cpu")
     p.add_argument("--output",default="runs/batched")
+    p.add_argument("--temperature-moves",type=int,default=None)
+    p.add_argument("--gate-pairs",type=int,default=0)
+    p.add_argument("--gate-threshold",type=float,default=.55)
     a=p.parse_args()
+    if a.gate_pairs<0 or not .5<=a.gate_threshold<=1:p.error("Invalid gate settings")
     if min(a.iterations,a.games,a.simulations,a.updates,a.batch,a.game_batch,a.channels,a.blocks)<1:p.error("Positive budgets required")
     if a.model=="torch":
         from .torch_model import TorchModel
@@ -43,12 +48,14 @@ def main():
     out=Path(a.output);out.mkdir(parents=True,exist_ok=True)
     (out/"config.json").write_text(json.dumps(vars(a),indent=2))
     model.save(out/f"initial.{ext}")
+    champion=copy.deepcopy(model) if a.gate_pairs else None
+    if champion is not None:champion.save(out/f"best.{ext}")
     buffer=deque(maxlen=30000);records=[]
     for i in range(1,a.iterations+1):
         start=time.perf_counter()
         seeds=[rng.getrandbits(64) for _ in range(a.games)]
         for j in range(0,a.games,a.game_batch):
-            for game in generate(model,a.size,a.k,a.simulations,seeds[j:j+a.game_batch]):buffer.extend(game)
+            for game in generate(champion if champion is not None else model,a.size,a.k,a.simulations,seeds[j:j+a.game_batch],a.temperature_moves):buffer.extend(game)
         elapsed=time.perf_counter()-start
         losses=[]
         for _ in range(a.updates):
@@ -56,6 +63,14 @@ def main():
             x,m,t,z=map(np.asarray,zip(*[augment(*e,a.size,rng) for e in samples]))
             losses.append(model.update(x,m,t,z))
         row={"iteration":i,"loss":float(np.mean(losses)),"buffer":len(buffer),"selfplay_seconds":elapsed,"games_per_second":a.games/elapsed}
+        if champion is not None:
+            from .gate import compare
+            match=compare(model,champion,a.size,a.k,a.simulations,a.gate_pairs,a.seed+10000+i)
+            row["gate"]=match
+            row["promoted"]=match["score"]>=a.gate_threshold
+            if row["promoted"]:
+                champion=copy.deepcopy(model)
+                champion.save(out/f"best.{ext}")
         records.append(row);print(json.dumps(row),flush=True)
         model.save(out/f"latest.{ext}")
         (out/"metrics.json").write_text(json.dumps(records,indent=2))
