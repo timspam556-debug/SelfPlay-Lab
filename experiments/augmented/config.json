@@ -1,0 +1,14 @@
+{
+  "size": 3,
+  "k": 3,
+  "iterations": 20,
+  "games": 48,
+  "simulations": 64,
+  "seed": 42,
+  "updates": 100,
+  "batch": 64,
+  "capacity": 10000,
+  "eval_games": 20,
+  "output": "runs/augmented",
+  "augment": true
+}

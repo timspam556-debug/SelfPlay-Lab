@@ -1,0 +1,210 @@
+[
+  {
+    "iteration": 0,
+    "vs_random": {
+      "wins": 15,
+      "draws": 4,
+      "losses": 1
+    }
+  },
+  {
+    "iteration": 1,
+    "loss": 2.3088065898221024,
+    "buffer": 341,
+    "vs_random": {
+      "wins": 20,
+      "draws": 0,
+      "losses": 0
+    }
+  },
+  {
+    "iteration": 2,
+    "loss": 2.2617588275725113,
+    "buffer": 673,
+    "vs_random": {
+      "wins": 19,
+      "draws": 1,
+      "losses": 0
+    }
+  },
+  {
+    "iteration": 3,
+    "loss": 2.164701834595218,
+    "buffer": 1018,
+    "vs_random": {
+      "wins": 19,
+      "draws": 1,
+      "losses": 0
+    }
+  },
+  {
+    "iteration": 4,
+    "loss": 2.1416384358609637,
+    "buffer": 1353,
+    "vs_random": {
+      "wins": 20,
+      "draws": 0,
+      "losses": 0
+    }
+  },
+  {
+    "iteration": 5,
+    "loss": 2.144597201694677,
+    "buffer": 1660,
+    "vs_random": {
+      "wins": 19,
+      "draws": 1,
+      "losses": 0
+    }
+  },
+  {
+    "iteration": 6,
+    "loss": 2.1604537807255895,
+    "buffer": 1971,
+    "vs_random": {
+      "wins": 18,
+      "draws": 2,
+      "losses": 0
+    }
+  },
+  {
+    "iteration": 7,
+    "loss": 2.131925764181293,
+    "buffer": 2291,
+    "vs_random": {
+      "wins": 16,
+      "draws": 4,
+      "losses": 0
+    }
+  },
+  {
+    "iteration": 8,
+    "loss": 2.1079264176878976,
+    "buffer": 2630,
+    "vs_random": {
+      "wins": 19,
+      "draws": 1,
+      "losses": 0
+    }
+  },
+  {
+    "iteration": 9,
+    "loss": 2.079457415757377,
+    "buffer": 2970,
+    "vs_random": {
+      "wins": 16,
+      "draws": 4,
+      "losses": 0
+    }
+  },
+  {
+    "iteration": 10,
+    "loss": 2.0922061311958178,
+    "buffer": 3307,
+    "vs_random": {
+      "wins": 18,
+      "draws": 1,
+      "losses": 1
+    }
+  },
+  {
+    "iteration": 11,
+    "loss": 2.0638528467278454,
+    "buffer": 3642,
+    "vs_random": {
+      "wins": 20,
+      "draws": 0,
+      "losses": 0
+    }
+  },
+  {
+    "iteration": 12,
+    "loss": 2.072981315130146,
+    "buffer": 3985,
+    "vs_random": {
+      "wins": 17,
+      "draws": 3,
+      "losses": 0
+    }
+  },
+  {
+    "iteration": 13,
+    "loss": 2.0438180848091134,
+    "buffer": 4300,
+    "vs_random": {
+      "wins": 19,
+      "draws": 1,
+      "losses": 0
+    }
+  },
+  {
+    "iteration": 14,
+    "loss": 2.0602591798956396,
+    "buffer": 4641,
+    "vs_random": {
+      "wins": 18,
+      "draws": 2,
+      "losses": 0
+    }
+  },
+  {
+    "iteration": 15,
+    "loss": 2.037033168983236,
+    "buffer": 4977,
+    "vs_random": {
+      "wins": 19,
+      "draws": 1,
+      "losses": 0
+    }
+  },
+  {
+    "iteration": 16,
+    "loss": 2.038589464172587,
+    "buffer": 5311,
+    "vs_random": {
+      "wins": 17,
+      "draws": 3,
+      "losses": 0
+    }
+  },
+  {
+    "iteration": 17,
+    "loss": 2.0169422681724667,
+    "buffer": 5655,
+    "vs_random": {
+      "wins": 17,
+      "draws": 3,
+      "losses": 0
+    }
+  },
+  {
+    "iteration": 18,
+    "loss": 2.0198404685609814,
+    "buffer": 5987,
+    "vs_random": {
+      "wins": 18,
+      "draws": 2,
+      "losses": 0
+    }
+  },
+  {
+    "iteration": 19,
+    "loss": 2.0166587152942834,
+    "buffer": 6297,
+    "vs_random": {
+      "wins": 19,
+      "draws": 1,
+      "losses": 0
+    }
+  },
+  {
+    "iteration": 20,
+    "loss": 2.014177888152547,
+    "buffer": 6623,
+    "vs_random": {
+      "wins": 17,
+      "draws": 3,
+      "losses": 0
+    }
+  }
+]

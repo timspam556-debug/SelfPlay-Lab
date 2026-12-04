@@ -1,0 +1,40 @@
+[
+  {
+    "iteration": 0,
+    "vs_random": {
+      "wins": 33,
+      "draws": 4,
+      "losses": 3
+    }
+  },
+  {
+    "iteration": 1,
+    "loss": 2.22557550774374,
+    "buffer": 114,
+    "vs_random": {
+      "wins": 33,
+      "draws": 6,
+      "losses": 1
+    }
+  },
+  {
+    "iteration": 2,
+    "loss": 2.379731013884482,
+    "buffer": 214,
+    "vs_random": {
+      "wins": 30,
+      "draws": 6,
+      "losses": 4
+    }
+  },
+  {
+    "iteration": 3,
+    "loss": 2.2564309736969235,
+    "buffer": 332,
+    "vs_random": {
+      "wins": 33,
+      "draws": 4,
+      "losses": 3
+    }
+  }
+]

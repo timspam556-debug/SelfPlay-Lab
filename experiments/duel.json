@@ -1,0 +1,21 @@
+{
+  "config": {
+    "first": "experiments/augmented/latest.npz",
+    "second": "experiments/augmented/initial.npz",
+    "k": 3,
+    "pairs": 100,
+    "budget": 32,
+    "seed": 913,
+    "output": "experiments/duel.json"
+  },
+  "results": {
+    "wins": 85,
+    "draws": 89,
+    "losses": 26,
+    "score": 0.6475,
+    "paired_bootstrap_95": [
+      0.61,
+      0.685
+    ]
+  }
+}

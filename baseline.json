@@ -1,0 +1,14 @@
+{
+  "config": {
+    "games": 20,
+    "simulations": 64,
+    "seed": 42,
+    "size": 3,
+    "k": 3
+  },
+  "mcts_vs_random": {
+    "wins": 18,
+    "draws": 2,
+    "losses": 0
+  }
+}
