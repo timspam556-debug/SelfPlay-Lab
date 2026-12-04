@@ -8,11 +8,11 @@ from .model import Model
 from .search import search
 from .arena import arena
 from .augment import augment
-def self_play(model,size,k,simulations,rng):
+def self_play(model,size,k,simulations,rng,search_fn=search):
     s=State(size,k)
     history=[]
     while s.outcome() is None:
-        pi=search(s,model.evaluate,simulations,noise=(rng,.3,.25))
+        pi=search_fn(s,model.evaluate,simulations,noise=(rng,.3,.25))
         target=np.zeros(size**2)
         for a,p in pi.items(): target[a]=p
         history.append((model.encode(s),np.array(s.board)==0,target,s.player))
@@ -25,8 +25,13 @@ def main():
         p.add_argument("--"+name,type=int,default=default)
     p.add_argument("--output",default="runs/reference")
     p.add_argument("--augment",action="store_true")
+    p.add_argument("--backend",choices=["python","native"],default="python")
     args=p.parse_args()
     if min(args.iterations,args.games,args.simulations,args.updates,args.batch,args.capacity)<1: p.error("Positive training budgets required")
+    search_fn=search
+    if args.backend=="native":
+        from .native import NativeSearch
+        search_fn=NativeSearch()
     rng=random.Random(args.seed)
     model=Model(args.size,seed=args.seed)
     buffer=deque(maxlen=args.capacity)
@@ -34,11 +39,11 @@ def main():
     (out/"config.json").write_text(json.dumps(vars(args),indent=2))
     def evaluate(m):
         r=random.Random(args.seed+1)
-        return arena(lambda s:max((pi:=search(s,m.evaluate,args.simulations)),key=pi.get),lambda s:r.choice(s.legal()),args.eval_games,args.size,args.k)
+        return arena(lambda s:max((pi:=search_fn(s,m.evaluate,args.simulations)),key=pi.get),lambda s:r.choice(s.legal()),args.eval_games,args.size,args.k)
     records=[{"iteration":0,"vs_random":evaluate(model)}]
     model.save(out/"initial.npz")
     for i in range(1,args.iterations+1):
-        for _ in range(args.games): buffer.extend(self_play(model,args.size,args.k,args.simulations,rng))
+        for _ in range(args.games): buffer.extend(self_play(model,args.size,args.k,args.simulations,rng,search_fn))
         losses=[]
         for _ in range(args.updates):
             batch=rng.sample(list(buffer),min(args.batch,len(buffer)))

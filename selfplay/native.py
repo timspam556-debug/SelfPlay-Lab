@@ -22,19 +22,31 @@ class NativeSearch:
         self.fn.restype=ct.c_int
 
     def __call__(self,state,evaluate,simulations=128,c=1.5,noise=None):
-        if noise is not None:
-            raise ValueError("Native root noise is not implemented")
         if state.outcome() is not None or not 1<=simulations<=2**31-2:
             raise ValueError("Invalid search state or budget")
         n=state.size**2
         board=(ct.c_int*n)(*state.board)
         out=(ct.c_double*n)()
         errors=[]
+        first=True
         @CALLBACK
         def callback(raw,player,last,prior,value):
+            nonlocal first
             try:
                 s=State(state.size,state.k,tuple(raw[i] for i in range(n)),player,last)
                 probs,v=evaluate(s)
+                if first and noise is not None:
+                    rng,alpha,epsilon=noise
+                    actions=s.legal()
+                    weights=[float(probs.get(a,0)) for a in actions]
+                    import math
+                    if any(not math.isfinite(w) or w<0 for w in weights):
+                        raise ValueError("Invalid prior")
+                    total=sum(weights)
+                    samples=[rng.gammavariate(alpha,1) for _ in actions]
+                    norm=sum(samples)
+                    probs={a:(1-epsilon)*(w/total if total else 1/len(actions))+epsilon*x/norm for a,w,x in zip(actions,weights,samples)}
+                first=False
                 for a,p in probs.items():
                     if not 0<=a<n: raise ValueError("Invalid move index")
                     prior[a]=p
