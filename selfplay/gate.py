@@ -16,7 +16,7 @@ def compare(candidate,champion,size,k,budget,pairs,seed):
         active=[i for i,s in enumerate(states) if s.outcome() is None]
         if not active:break
         for use_candidate,model in [(True,candidate),(False,champion)]:
-            group=[i for i in active if (states[i].player==signs[i])==use_candidate]
+            group=[i for i in active if states[i].outcome() is None and (states[i].player==signs[i])==use_candidate]
             if not group:continue
             policies=batch_search([states[i] for i in group],model.evaluate_batch,budget)
             for i,p in zip(group,policies):states[i]=states[i].play(max(p,key=p.get))
