@@ -35,3 +35,11 @@ class NativeTests(unittest.TestCase):
         model=Model(5)
         self.assertEqual(search(s,model.evaluate,128,noise=(random.Random(4),.3,.25)),
                          self.native(s,model.evaluate,128,noise=(random.Random(4),.3,.25)))
+    def test_batch_parity(self):
+        from selfplay.native import NativeBatchSearch
+        from selfplay.batched import batch_search
+        model=Model(5)
+        states=[State(5,4),State(5,4).play(1),State(5,4).play(13).play(7)]
+        expected=batch_search(states,model.evaluate_batch,128,noises=[(random.Random(i),.3,.25) for i in range(3)])
+        actual=NativeBatchSearch()(states,model.evaluate_batch,128,noises=[(random.Random(i),.3,.25) for i in range(3)])
+        self.assertEqual(expected,actual)

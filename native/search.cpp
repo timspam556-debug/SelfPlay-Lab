@@ -85,3 +85,72 @@ extern "C" EXPORT int spl_search(const int* board,int size,int k,int player,int 
         return 0;
     }catch(...){return 3;}
 }
+
+// One leaf per independent root per iteration; callback processes all leaves.
+using BatchEval=int (*)(int,const int*,const int*,const int*,double*,double*);
+static bool expand_from(Node& node,const Position& s,const double* p){
+    double sum=0;int count=0;
+    for(size_t i=0;i<s.b.size();++i)if(s.b[i]==0){
+        if(!std::isfinite(p[i])||p[i]<0)return false;
+        sum+=p[i];++count;
+    }
+    if(!count||!std::isfinite(sum))return false;
+    for(size_t i=0;i<s.b.size();++i)if(s.b[i]==0)
+        node.edges.push_back({static_cast<int>(i),0,sum?p[i]/sum:1.0/count,0,nullptr});
+    node.expanded=true;return true;
+}
+extern "C" EXPORT int spl_batch_search(int count,const int* boards,int size,int k,
+ const int* players,const int* lasts,int simulations,double c,BatchEval eval,double* out){
+    try{
+        if(count<1||count>4096||!boards||!players||!lasts||!eval||!out||size<2||size>64||k<2||k>size||simulations<1||!std::isfinite(c)||c<0)return 1;
+        int cells=size*size;
+        std::vector<Position> starts;
+        std::vector<Node> roots(count);
+        for(int i=0;i<count;++i){
+            if(std::abs(players[i])!=1||lasts[i]<-1||lasts[i]>=cells)return 1;
+            starts.push_back({size,k,players[i],lasts[i],std::vector<int>(boards+i*cells,boards+(i+1)*cells)});
+            if(starts.back().outcome()!=2)return 1;
+        }
+        for(int step=-1;step<simulations;++step){
+            std::vector<Position> positions=starts;
+            std::vector<std::vector<Edge*>> paths(count);
+            std::vector<Node*> pending;
+            std::vector<int> indices,flat,ps,ls;
+            std::vector<double> values(count);
+            for(int i=0;i<count;++i){
+                auto& s=positions[i];Node* node=&roots[i];
+                if(step>=0)while(node->expanded&&!node->edges.empty()){
+                    int total=0;for(auto& e:node->edges)total+=e.n;
+                    double scale=std::sqrt(1.0+total);
+                    auto score=[&](const Edge& e){return e.w/std::max(1,e.n)+c*e.prior*scale/(1+e.n);};
+                    Edge* best=&node->edges.front();
+                    for(auto& e:node->edges)if(score(e)>score(*best))best=&e;
+                    paths[i].push_back(best);s.play(best->action);
+                    if(!best->child)best->child=std::make_unique<Node>();
+                    node=best->child.get();
+                }
+                int result=s.outcome();
+                if(result!=2)values[i]=result*s.player;
+                else{
+                    pending.push_back(node);indices.push_back(i);
+                    flat.insert(flat.end(),s.b.begin(),s.b.end());ps.push_back(s.player);ls.push_back(s.last);
+                }
+            }
+            if(!pending.empty()){
+                std::vector<double> priors(pending.size()*cells),v(pending.size());
+                if(eval(static_cast<int>(pending.size()),flat.data(),ps.data(),ls.data(),priors.data(),v.data()))return 2;
+                for(size_t j=0;j<pending.size();++j){
+                    if(!std::isfinite(v[j])||std::abs(v[j])>1||!expand_from(*pending[j],positions[indices[j]],priors.data()+j*cells))return 2;
+                    values[indices[j]]=v[j];
+                }
+            }
+            if(step>=0)for(int i=0;i<count;++i){
+                double v=values[i];
+                for(auto it=paths[i].rbegin();it!=paths[i].rend();++it){v=-v;++(*it)->n;(*it)->w+=v;}
+            }
+        }
+        std::fill(out,out+count*cells,0);
+        for(int i=0;i<count;++i)for(auto& e:roots[i].edges)out[i*cells+e.action]=double(e.n)/simulations;
+        return 0;
+    }catch(...){return 3;}
+}
