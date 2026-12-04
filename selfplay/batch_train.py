@@ -37,7 +37,9 @@ def main():
     p.add_argument("--gate-pairs",type=int,default=0)
     p.add_argument("--gate-threshold",type=float,default=.55)
     p.add_argument("--backend",choices=["python","native"],default="python")
+    p.add_argument("--resume",default=None,help="Resume a PyTorch training state")
     a=p.parse_args()
+    if a.resume and a.model!="torch":p.error("Resume requires PyTorch")
     search_fn=batch_search
     if a.backend=="native":
         from .native import NativeBatchSearch
@@ -52,11 +54,16 @@ def main():
     rng=random.Random(a.seed)
     out=Path(a.output);out.mkdir(parents=True,exist_ok=True)
     (out/"config.json").write_text(json.dumps(vars(a),indent=2))
-    model.save(out/f"initial.{ext}")
+    if not a.resume:model.save(out/f"initial.{ext}")
     champion=copy.deepcopy(model) if a.gate_pairs else None
-    if champion is not None:champion.save(out/f"best.{ext}")
+    if champion is not None and not a.resume:champion.save(out/f"best.{ext}")
     buffer=deque(maxlen=30000);records=[]
-    for i in range(1,a.iterations+1):
+    if a.model=="torch":
+        from .checkpoint import save_training,restore_training
+        if a.resume:
+            records=restore_training(a.resume,model,champion,buffer,rng,vars(a))
+            if champion is not None:champion.save(out/f"best.{ext}")
+    for i in range(len(records)+1,a.iterations+1):
         start=time.perf_counter()
         seeds=[rng.getrandbits(64) for _ in range(a.games)]
         for j in range(0,a.games,a.game_batch):
@@ -79,4 +86,5 @@ def main():
         records.append(row);print(json.dumps(row),flush=True)
         model.save(out/f"latest.{ext}")
         (out/"metrics.json").write_text(json.dumps(records,indent=2))
+        if a.model=="torch":save_training(out/"training.pt",model,champion,buffer,rng,records,vars(a))
 if __name__=="__main__":main()
