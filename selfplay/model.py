@@ -21,11 +21,14 @@ class Model:
         p=exp/exp.sum(axis=1,keepdims=True)
         v=np.tanh(h@self.v+self.vb)
         return h,p,v
-    def evaluate(self,s):
-        x=self.encode(s)[None,:]
-        mask=np.array(s.board)[None,:]==0
+    def evaluate_batch(self,states):
+        if not states:return []
+        x=np.stack([self.encode(s) for s in states])
+        mask=np.asarray([s.board for s in states])==0
         _,p,v=self.forward(x,mask)
-        return {a:float(p[0,a]) for a in s.legal()},float(v[0,0])
+        return [({a:float(p[i,a]) for a in s.legal()},float(v[i,0])) for i,s in enumerate(states)]
+    def evaluate(self,s):
+        return self.evaluate_batch([s])[0]
     def update(self,x,mask,target,z,lr=.05):
         h,p,v=self.forward(x,mask)
         z=z.reshape(-1,1)
