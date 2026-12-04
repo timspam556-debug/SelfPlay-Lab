@@ -21,7 +21,8 @@ def restore_training(path,model,champion,replay,rng,config):
     import torch
     data=torch.load(path,map_location="cpu",weights_only=True)
     if data["version"]!=1:raise ValueError("Unsupported checkpoint version")
-    previous=data["config"]
+    previous=dict(data["config"])
+    if "search_budgets" in config:previous.setdefault("search_budgets",None)
     allowed={"iterations","output","resume"}
     if {k:v for k,v in previous.items() if k not in allowed}!={k:v for k,v in config.items() if k not in allowed}:
         raise ValueError("Resume configuration differs from saved run")

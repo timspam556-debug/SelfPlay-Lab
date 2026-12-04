@@ -37,8 +37,10 @@ def main():
     p.add_argument("--gate-pairs",type=int,default=0)
     p.add_argument("--gate-threshold",type=float,default=.55)
     p.add_argument("--backend",choices=["python","native"],default="python")
+    p.add_argument("--search-budgets",type=int,nargs="+",default=None,help="Cycle self-play budgets across batches; gate uses --simulations")
     p.add_argument("--resume",default=None,help="Resume a PyTorch training state")
     a=p.parse_args()
+    if a.search_budgets and min(a.search_budgets)<1:p.error("Positive search budgets required")
     if a.resume and a.model!="torch":p.error("Resume requires PyTorch")
     search_fn=batch_search
     if a.backend=="native":
@@ -66,15 +68,19 @@ def main():
     for i in range(len(records)+1,a.iterations+1):
         start=time.perf_counter()
         seeds=[rng.getrandbits(64) for _ in range(a.games)]
+        positions=0;search_work=0
         for j in range(0,a.games,a.game_batch):
-            for game in generate(champion if champion is not None else model,a.size,a.k,a.simulations,seeds[j:j+a.game_batch],a.temperature_moves,search_fn):buffer.extend(game)
+            budgets=a.search_budgets or [a.simulations]
+            budget=budgets[((i-1)*((a.games+a.game_batch-1)//a.game_batch)+j//a.game_batch)%len(budgets)]
+            for game in generate(champion if champion is not None else model,a.size,a.k,budget,seeds[j:j+a.game_batch],a.temperature_moves,search_fn):
+                buffer.extend(game);positions+=len(game);search_work+=len(game)*budget
         elapsed=time.perf_counter()-start
         losses=[]
         for _ in range(a.updates):
             samples=rng.sample(list(buffer),min(a.batch,len(buffer)))
             x,m,t,z=map(np.asarray,zip(*[augment(*e,a.size,rng) for e in samples]))
             losses.append(model.update(x,m,t,z))
-        row={"iteration":i,"loss":float(np.mean(losses)),"buffer":len(buffer),"selfplay_seconds":elapsed,"games_per_second":a.games/elapsed}
+        row={"iteration":i,"loss":float(np.mean(losses)),"buffer":len(buffer),"selfplay_seconds":elapsed,"games_per_second":a.games/elapsed,"positions_generated":positions,"search_simulations":search_work}
         if champion is not None:
             from .gate import compare
             match=compare(model,champion,a.size,a.k,a.simulations,a.gate_pairs,a.seed+10000+i,search_fn=search_fn)
