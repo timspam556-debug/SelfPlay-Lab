@@ -1,0 +1,47 @@
+{
+  "config": {
+    "model": "experiments/torch_5x5/latest.pt",
+    "output": "experiments/native_batch.json"
+  },
+  "results": [
+    {
+      "batch": 4,
+      "seconds": {
+        "python": 0.2948884590000489,
+        "native": 0.24204514700022628
+      },
+      "games_per_second": {
+        "python": 13.564450821723534,
+        "native": 16.52584259413497
+      },
+      "speedup": 1.2183200640654581,
+      "positions": 40
+    },
+    {
+      "batch": 16,
+      "seconds": {
+        "python": 0.6868705789997875,
+        "native": 0.45409666700015805
+      },
+      "games_per_second": {
+        "python": 23.29405347845733,
+        "native": 35.234788455283756
+      },
+      "speedup": 1.5126087217009863,
+      "positions": 165
+    },
+    {
+      "batch": 32,
+      "seconds": {
+        "python": 1.117555161999917,
+        "native": 0.606138484999974
+      },
+      "games_per_second": {
+        "python": 28.63393332883409,
+        "native": 52.79321605854044
+      },
+      "speedup": 1.8437290976499616,
+      "positions": 335
+    }
+  ]
+}

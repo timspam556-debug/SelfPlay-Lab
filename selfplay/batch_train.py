@@ -8,13 +8,13 @@ from .model import Model
 from .augment import augment
 from .batched import batch_search
 
-def generate(model,size,k,budget,seeds,temperature_moves=None):
+def generate(model,size,k,budget,seeds,temperature_moves=None,search_fn=batch_search):
     rng=[random.Random(s) for s in seeds]
     states=[State(size,k) for _ in seeds]
     history=[[] for _ in seeds]
     active=list(range(len(seeds)))
     while active:
-        policies=batch_search([states[i] for i in active],model.evaluate_batch,budget,
+        policies=search_fn([states[i] for i in active],model.evaluate_batch,budget,
                               noises=[(rng[i],.3,.25) for i in active])
         for i,pi in zip(active,policies):
             s=states[i]
@@ -36,7 +36,12 @@ def main():
     p.add_argument("--temperature-moves",type=int,default=None)
     p.add_argument("--gate-pairs",type=int,default=0)
     p.add_argument("--gate-threshold",type=float,default=.55)
+    p.add_argument("--backend",choices=["python","native"],default="python")
     a=p.parse_args()
+    search_fn=batch_search
+    if a.backend=="native":
+        from .native import NativeBatchSearch
+        search_fn=NativeBatchSearch()
     if a.gate_pairs<0 or not .5<=a.gate_threshold<=1:p.error("Invalid gate settings")
     if min(a.iterations,a.games,a.simulations,a.updates,a.batch,a.game_batch,a.channels,a.blocks)<1:p.error("Positive budgets required")
     if a.model=="torch":
@@ -55,7 +60,7 @@ def main():
         start=time.perf_counter()
         seeds=[rng.getrandbits(64) for _ in range(a.games)]
         for j in range(0,a.games,a.game_batch):
-            for game in generate(champion if champion is not None else model,a.size,a.k,a.simulations,seeds[j:j+a.game_batch],a.temperature_moves):buffer.extend(game)
+            for game in generate(champion if champion is not None else model,a.size,a.k,a.simulations,seeds[j:j+a.game_batch],a.temperature_moves,search_fn):buffer.extend(game)
         elapsed=time.perf_counter()-start
         losses=[]
         for _ in range(a.updates):
@@ -65,7 +70,7 @@ def main():
         row={"iteration":i,"loss":float(np.mean(losses)),"buffer":len(buffer),"selfplay_seconds":elapsed,"games_per_second":a.games/elapsed}
         if champion is not None:
             from .gate import compare
-            match=compare(model,champion,a.size,a.k,a.simulations,a.gate_pairs,a.seed+10000+i)
+            match=compare(model,champion,a.size,a.k,a.simulations,a.gate_pairs,a.seed+10000+i,search_fn=search_fn)
             row["gate"]=match
             row["promoted"]=match["score"]>=a.gate_threshold
             if row["promoted"]:

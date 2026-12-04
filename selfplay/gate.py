@@ -3,7 +3,7 @@ import random
 from .game import State
 from .batched import batch_search
 
-def compare(candidate,champion,size,k,budget,pairs,seed):
+def compare(candidate,champion,size,k,budget,pairs,seed,search_fn=batch_search):
     if pairs<1 or budget<1:raise ValueError("Positive evaluation budgets required")
     rng=random.Random(seed)
     states=[];signs=[]
@@ -18,7 +18,7 @@ def compare(candidate,champion,size,k,budget,pairs,seed):
         for use_candidate,model in [(True,candidate),(False,champion)]:
             group=[i for i in active if states[i].outcome() is None and (states[i].player==signs[i])==use_candidate]
             if not group:continue
-            policies=batch_search([states[i] for i in group],model.evaluate_batch,budget)
+            policies=search_fn([states[i] for i in group],model.evaluate_batch,budget)
             for i,p in zip(group,policies):states[i]=states[i].play(max(p,key=p.get))
     outcomes=[s.outcome()*sign for s,sign in zip(states,signs)]
     return {"wins":outcomes.count(1),"draws":outcomes.count(0),"losses":outcomes.count(-1),
