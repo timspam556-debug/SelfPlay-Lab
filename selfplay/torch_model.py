@@ -1,9 +1,10 @@
-"""Residual convolutional policy/value model; CPU and CUDA inference."""
+"""Residual convolutional policy/value model; CPU, CUDA and XPU execution."""
 
 import numpy as np
 import torch
 from torch import nn
 
+from .devices import resolve_device
 from .model import Model
 
 
@@ -60,7 +61,7 @@ class TorchModel:
         self.size = size
         self.channels = channels
         self.blocks = blocks
-        self.device = torch.device(device)
+        self.device = resolve_device(device)
         torch.manual_seed(seed)
         self.net = Network(size, channels, blocks).to(self.device)
         self.optimizer = torch.optim.AdamW(
@@ -115,7 +116,7 @@ class TorchModel:
 
     @classmethod
     def load(cls, path, device="cpu"):
-        data = torch.load(path, map_location=device, weights_only=True)
+        data = torch.load(path, map_location="cpu", weights_only=True)
         m = cls(data["size"], data["channels"], data["blocks"], device=device)
         m.net.load_state_dict(data["weights"])
         return m

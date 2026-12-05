@@ -232,3 +232,9 @@ python scripts/train_gpu.py --preset 9x9 --output runs/gpu_9x9 --resume runs/gpu
 These are proposed training budgets, not measured GPU results. CUDA is
 checked before launching. The launcher can be verified without CUDA using
 `python scripts/train_gpu.py --preset smoke --output runs/release_smoke`.
+
+### Windows and Intel Arc
+
+CPU, CUDA and Intel XPU are selectable with `--device`; see the
+[Windows/XPU guide](docs/windows-xpu.md) for isolated installation,
+Windows native builds, synchronized benchmarks and current local limitations.

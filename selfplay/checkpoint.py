@@ -25,6 +25,9 @@ def save_training(path, model, champion, replay, rng, records, config):
         if model.device.type == "cuda"
         else None,
         "records": records,
+        "xpu_rng": torch.xpu.get_rng_state_all()
+        if model.device.type == "xpu"
+        else None,
     }
     torch.save(data, tmp)
     os.replace(tmp, path)
@@ -54,4 +57,6 @@ def restore_training(path, model, champion, replay, rng, config):
     torch.set_rng_state(data["torch_rng"])
     if data["cuda_rng"] is not None:
         torch.cuda.set_rng_state_all(data["cuda_rng"])
+    if data.get("xpu_rng") is not None:
+        torch.xpu.set_rng_state_all(data["xpu_rng"])
     return data["records"]

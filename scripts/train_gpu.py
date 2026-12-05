@@ -4,8 +4,12 @@ import argparse
 import os
 import subprocess
 import sys
+from pathlib import Path
 
 import torch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from selfplay.devices import resolve_device
 
 
 def main():
@@ -15,17 +19,27 @@ def main():
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--resume")
     p.add_argument("--iterations", type=int)
+    p.add_argument(
+        "--device", default=None, help="auto, cpu, cuda[:index], xpu[:index]"
+    )
     a = p.parse_args()
     smoke = a.preset == "smoke"
-    if not smoke and not torch.cuda.is_available():
-        p.error("CUDA unavailable; install a compatible PyTorch build and driver")
-    if not smoke:
-        print(torch.cuda.get_device_name(0), flush=True)
+    try:
+        device = resolve_device(a.device or ("cpu" if smoke else "auto"))
+    except (ValueError, RuntimeError) as error:
+        p.error(str(error))
+    if not smoke and device.type == "cpu" and a.device != "cpu":
+        p.error(
+            "No GPU available; install CUDA/XPU PyTorch or explicitly use --device cpu"
+        )
+    print(f"Device: {device}", flush=True)
+    if device.type != "cpu":
+        print(getattr(torch, device.type).get_device_name(device), flush=True)
     size, k = (9, 5) if a.preset == "9x9" else (5, 4)
     config = {
         "size": size,
         "k": k,
-        "device": "cpu" if smoke else "cuda",
+        "device": str(device),
         "iterations": a.iterations or (1 if smoke else 100),
         "games": 4 if smoke else 128,
         "simulations": 4 if smoke else 128,

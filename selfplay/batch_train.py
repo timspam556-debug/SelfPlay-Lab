@@ -66,7 +66,9 @@ def main():
     ]:
         p.add_argument("--" + name, type=int, default=default)
     p.add_argument("--model", choices=["numpy", "torch"], default="torch")
-    p.add_argument("--device", default="cpu")
+    p.add_argument(
+        "--device", default="cpu", help="cpu, cuda[:index], xpu[:index], auto"
+    )
     p.add_argument("--output", default="runs/batched")
     p.add_argument("--temperature-moves", type=int, default=None)
     p.add_argument("--gate-pairs", type=int, default=0)
@@ -107,8 +109,13 @@ def main():
     ):
         p.error("Positive budgets required")
     if a.model == "torch":
+        from .devices import resolve_device
         from .torch_model import TorchModel
 
+        try:
+            a.device = str(resolve_device(a.device))
+        except (ValueError, RuntimeError) as error:
+            p.error(str(error))
         model = TorchModel(a.size, a.channels, a.blocks, a.seed, a.device)
         ext = "pt"
     else:
