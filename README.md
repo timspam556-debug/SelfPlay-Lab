@@ -7,6 +7,26 @@ games, combining a C++17 PUCT engine with batched PyTorch inference.
 The agent learns from self-play outcomes and search visit distributions,
 without expert move labels.
 
+## Project status
+
+The latest Windows CPU run completed 20 training iterations (1,280 games).
+All 41 tests passed locally, including native search parity and checkpoint
+resume. These are local results, not a claim that GitHub Actions has passed.
+
+| Backend | Validation status |
+| --- | --- |
+| CPU | Training, checkpoint resume, benchmarks and evaluation completed |
+| CUDA | Device selection implemented; GPU execution not validated in this run |
+| Intel XPU | Separate PyTorch build installed; execution blocked by the current driver |
+
+The agent still loses to alpha-beta under matched time and regresses with
+small search budgets. See [latest CPU results](experiments/windows_cpu/README.md)
+and the [Windows/XPU setup guide](docs/windows-xpu.md).
+
+[Quick start](#quick-start) · [Results](#results) ·
+[Training](#train-and-reproduce) · [Technical design](docs/design.md) ·
+[License](#license)
+
 ## Highlights
 
 - Reference Python and native C++ search with parity tests.
@@ -16,11 +36,16 @@ without expert move labels.
 - Interactive local arena with live policy and search heatmaps.
 - CI, portable checkpoints, experiment configurations and raw results.
 
-## Demo in two minutes
+## Quick start
 
-Requires Python 3.10 or later, with PyTorch available for your platform. CI tests Python 3.12; Windows CPU was also tested on Python 3.14.
+Requires Python 3.10 or later, with a compatible PyTorch build for your
+Python version and platform. CI is configured for Python 3.12; local Windows
+CPU validation used Python 3.14. For Windows native compilation and isolated
+XPU installation, follow the [platform guide](docs/windows-xpu.md).
 
 ```sh
+git clone https://github.com/timspam556-debug/SelfPlay-Lab.git
+cd SelfPlay-Lab
 python -m pip install -r requirements-torch.txt
 python -m selfplay.demo
 ```
@@ -28,6 +53,13 @@ python -m selfplay.demo
 Open [localhost:8765](http://127.0.0.1:8765). Play against the learned
 CNN, rollout search, or policy-only agent. Inspect the network's estimated value,
 search budget, inference time and move distributions.
+
+The default demo uses the original checkpoint in `experiments/native_gated`.
+To select the latest Windows CPU checkpoint:
+
+```sh
+python -m selfplay.demo --model experiments/windows_cpu/best.pt
+```
 
 The server is intended for local use, not public deployment.
 
@@ -53,12 +85,17 @@ current player's perspective. PUCT refines the policy using search, and
 the resulting normalized visit counts become soft training targets.
 
 ## Results
- 
+
+The figure and original tables below describe the earlier experiments.
+The separate [Windows CPU report](experiments/windows_cpu/README.md) contains
+the newer run, its configuration, raw measurements and evaluation commands.
+Do not combine scores across runs: their promotion/evaluation budgets differ.
+
 ![Learning curves and strength across search budgets](docs/results.svg)
 
 Regenerate with `python -m pip install matplotlib` and `python scripts/plot_results.py`.
 
-### Strength at fixed computation budget
+### Original run: fixed simulation budget
 
 Seed 42; 1,280 self-play games; 15,120 positions. Independent paired opening
 evaluation, 100 games per opponent and budget.
@@ -72,7 +109,7 @@ evaluation, 100 games per opponent and budget.
 A draw contributes half a point. Equal simulation counts are not equal
 wall-clock costs. The low-budget regression is deliberately documented.
 
-### Native batched throughput
+### Original run: native batched throughput
 
 | Concurrent games | Python | C++ | Ratio |
 |---:|---:|---:|---:|
@@ -82,7 +119,8 @@ wall-clock costs. The low-budget regression is deliberately documented.
 
 Median of three trials; identical CNN weights, seeds and search budget.
 Training examples matched exactly on the measured workload. CPU results
-are host-specific. GPU execution is supported by the model but not measured.
+are host-specific. CUDA/XPU device support is implemented but has not been
+validated on GPU hardware in this project.
 
 ## Train and reproduce
 
@@ -229,8 +267,9 @@ python scripts/train_gpu.py --preset 9x9 --output runs/gpu_9x9
 python scripts/train_gpu.py --preset 9x9 --output runs/gpu_9x9 --resume runs/gpu_9x9/training.pt --iterations 200
 ```
 
-These are proposed training budgets, not measured GPU results. The accelerator is
-checked before launching; select Intel Arc with `--device xpu`. The launcher can be verified on CPU using
+These are proposed training budgets, not measured GPU results. The accelerator
+is checked before launching; select Intel Arc with `--device xpu`.
+The launcher can be verified on CPU using
 `python scripts/train_gpu.py --preset smoke --output runs/release_smoke`.
 
 ### Windows and Intel Arc
@@ -245,3 +284,8 @@ See [Windows CPU results](experiments/windows_cpu/README.md). At 64 simulations
 the checkpoint scored 98% against its initial network and 86% against rollout
 MCTS over 50 games each. Low-budget regression and the loss to alpha-beta
 under matched time are documented alongside these results.
+
+## License
+
+Project code and bundled model checkpoints are available under the
+[MIT License](LICENSE). Third-party dependencies retain their own licenses.

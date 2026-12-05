@@ -31,7 +31,7 @@ Random-rollout MCTS with 64 simulations per move, 20 games, seed 42:
 | 3×3, connect 3 | 18 | 2 | 0 |
 | 5×5, connect 4 | 18 | 0 | 2 |
 
-Training smoke experiment and checkpoints: [experiments/smoke](experiments/smoke).
+Training smoke experiment and checkpoints: [experiments/smoke](../experiments/smoke).
 This small experiment validates end-to-end execution, not a statistically reliable improvement. The random baseline is weak, and repeated evaluation on the same seed is not an independent test.
 
 ## Next milestones
@@ -77,8 +77,8 @@ python -m selfplay.benchmark --models runs/augmented/initial.npz runs/augmented/
 python -m selfplay.duel runs/augmented/latest.npz runs/augmented/initial.npz --pairs 100 --budget 32 --output runs/augmented/duel.json
 ```
 
-Recorded artifacts: [oracle benchmark](experiments/oracle_augmented.json),
-[paired tournament](experiments/duel.json), [training run](experiments/augmented).
+Recorded artifacts: [oracle benchmark](../experiments/oracle_augmented.json),
+[paired tournament](../experiments/duel.json), [training run](../experiments/augmented).
 Latency values are specific to the measurement host.
 
 ## Milestone 3: native search and deterministic parallel self-play
@@ -112,7 +112,7 @@ For benchmarking on Linux, set `OPENBLAS_NUM_THREADS=1` before running.
 
 Each configuration has 90 timings per backend on the same positions and
 weights. Visit distributions were checked before timing; hardware results
-are not universal. See [raw performance results](experiments/native_performance.json).
+are not universal. See [raw performance results](../experiments/native_performance.json).
 
 Parallel self-play uses spawned worker processes, fixed per-game seeds,
 and iteration-local model snapshots. Results are returned in seed order,
@@ -165,7 +165,7 @@ statistical proof. Candidate training continues even when promotion fails.
 A three-iteration gated smoke run (96 games) rejected the first candidate
 (8/16 points) and promoted the next two (9/16 each). This confirms the
 selection mechanism operates; it does not establish out-of-sample improvement.
-See [gated run](experiments/gated).
+See [gated run](../experiments/gated).
 
 ## Milestone 5: native batched search and resumable training
 
@@ -181,7 +181,7 @@ all pending leaves through one Python callback. Use `--backend native` in
 
 Median of three runs, same CNN weights, seeds and 32 simulations per move.
 All generated state, policy and value targets matched exactly in this workload.
-See `python -m selfplay.batch_perf` and [raw measurements](experiments/native_batch.json).
+See `python -m selfplay.batch_perf` and [raw measurements](../experiments/native_batch.json).
 
 PyTorch training now atomically saves a full training state to
 `runs/<run>/training.pt`, including optimizer, replay buffer, RNG state,
@@ -223,4 +223,4 @@ python -m selfplay.batch_train --backend native --size 5 --k 4 --iterations 20 -
 python -m selfplay.evaluate runs/native_gated/best.pt runs/native_gated/initial.pt --pairs 50 --budgets 16 64 128
 ```
 
-Artifacts: [native gated run](experiments/native_gated).
+Artifacts: [native gated run](../experiments/native_gated).

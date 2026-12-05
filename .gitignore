@@ -3,3 +3,12 @@ __pycache__/
 .venv/
 runs/
 build/
+
+# Local environments and tool caches
+.venv*/
+venv/
+.ruff_cache/
+.pytest_cache/
+.env
+.env.*
+!.env.example

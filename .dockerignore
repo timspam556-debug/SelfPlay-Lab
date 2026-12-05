@@ -3,3 +3,12 @@ runs
 build
 __pycache__
 *.pyc
+
+# Local environments and tool caches
+.venv*/
+venv/
+.ruff_cache/
+.pytest_cache/
+.env
+.env.*
+!.env.example
