@@ -1,0 +1,322 @@
+[
+  {
+    "iteration": 1,
+    "loss": 3.5115806681769235,
+    "buffer": 971,
+    "selfplay_seconds": 7.126921100076288,
+    "games_per_second": 8.98003487078241,
+    "positions_generated": 971,
+    "search_simulations": 62144,
+    "gate": {
+      "wins": 12,
+      "draws": 0,
+      "losses": 4,
+      "score": 0.75
+    },
+    "promoted": true
+  },
+  {
+    "iteration": 2,
+    "loss": 3.528255932671683,
+    "buffer": 1826,
+    "selfplay_seconds": 4.937977299909107,
+    "games_per_second": 12.960772420152283,
+    "positions_generated": 855,
+    "search_simulations": 54720,
+    "gate": {
+      "wins": 11,
+      "draws": 3,
+      "losses": 2,
+      "score": 0.78125
+    },
+    "promoted": true
+  },
+  {
+    "iteration": 3,
+    "loss": 3.4511959995542254,
+    "buffer": 2668,
+    "selfplay_seconds": 5.21332100010477,
+    "games_per_second": 12.276243875777803,
+    "positions_generated": 842,
+    "search_simulations": 53888,
+    "gate": {
+      "wins": 10,
+      "draws": 2,
+      "losses": 4,
+      "score": 0.6875
+    },
+    "promoted": true
+  },
+  {
+    "iteration": 4,
+    "loss": 3.3946636131831576,
+    "buffer": 3350,
+    "selfplay_seconds": 4.20238359994255,
+    "games_per_second": 15.229452161595846,
+    "positions_generated": 682,
+    "search_simulations": 43648,
+    "gate": {
+      "wins": 10,
+      "draws": 0,
+      "losses": 6,
+      "score": 0.625
+    },
+    "promoted": true
+  },
+  {
+    "iteration": 5,
+    "loss": 3.3555565765925817,
+    "buffer": 4070,
+    "selfplay_seconds": 4.251306799938902,
+    "games_per_second": 15.05419463044158,
+    "positions_generated": 720,
+    "search_simulations": 46080,
+    "gate": {
+      "wins": 9,
+      "draws": 0,
+      "losses": 7,
+      "score": 0.5625
+    },
+    "promoted": true
+  },
+  {
+    "iteration": 6,
+    "loss": 3.25691237449646,
+    "buffer": 4799,
+    "selfplay_seconds": 5.132038200041279,
+    "games_per_second": 12.470678803498622,
+    "positions_generated": 729,
+    "search_simulations": 46656,
+    "gate": {
+      "wins": 8,
+      "draws": 0,
+      "losses": 8,
+      "score": 0.5
+    },
+    "promoted": false
+  },
+  {
+    "iteration": 7,
+    "loss": 3.180058785847255,
+    "buffer": 5515,
+    "selfplay_seconds": 5.778902800055221,
+    "games_per_second": 11.074766649369574,
+    "positions_generated": 716,
+    "search_simulations": 45824,
+    "gate": {
+      "wins": 9,
+      "draws": 1,
+      "losses": 6,
+      "score": 0.59375
+    },
+    "promoted": true
+  },
+  {
+    "iteration": 8,
+    "loss": 3.0563006809779574,
+    "buffer": 6242,
+    "selfplay_seconds": 5.343703699996695,
+    "games_per_second": 11.976711957296507,
+    "positions_generated": 727,
+    "search_simulations": 46528,
+    "gate": {
+      "wins": 9,
+      "draws": 1,
+      "losses": 6,
+      "score": 0.59375
+    },
+    "promoted": true
+  },
+  {
+    "iteration": 9,
+    "loss": 2.989642436163766,
+    "buffer": 6970,
+    "selfplay_seconds": 6.726022699964233,
+    "games_per_second": 9.515281594327705,
+    "positions_generated": 728,
+    "search_simulations": 46592,
+    "gate": {
+      "wins": 10,
+      "draws": 1,
+      "losses": 5,
+      "score": 0.65625
+    },
+    "promoted": true
+  },
+  {
+    "iteration": 10,
+    "loss": 2.942640669005258,
+    "buffer": 7692,
+    "selfplay_seconds": 5.310634299996309,
+    "games_per_second": 12.051291123556462,
+    "positions_generated": 722,
+    "search_simulations": 46208,
+    "gate": {
+      "wins": 9,
+      "draws": 0,
+      "losses": 7,
+      "score": 0.5625
+    },
+    "promoted": true
+  },
+  {
+    "iteration": 11,
+    "loss": 2.8761782441820416,
+    "buffer": 8442,
+    "selfplay_seconds": 7.052638799999841,
+    "games_per_second": 9.074617574346988,
+    "positions_generated": 750,
+    "search_simulations": 48000,
+    "gate": {
+      "wins": 12,
+      "draws": 0,
+      "losses": 4,
+      "score": 0.75
+    },
+    "promoted": true
+  },
+  {
+    "iteration": 12,
+    "loss": 2.7875481298991613,
+    "buffer": 9210,
+    "selfplay_seconds": 5.495566300000064,
+    "games_per_second": 11.6457515943351,
+    "positions_generated": 768,
+    "search_simulations": 49152,
+    "gate": {
+      "wins": 10,
+      "draws": 0,
+      "losses": 6,
+      "score": 0.625
+    },
+    "promoted": true
+  },
+  {
+    "iteration": 13,
+    "loss": 2.7465293645858764,
+    "buffer": 9942,
+    "selfplay_seconds": 5.6920044999569654,
+    "games_per_second": 11.243842129865476,
+    "positions_generated": 732,
+    "search_simulations": 46848,
+    "gate": {
+      "wins": 6,
+      "draws": 1,
+      "losses": 9,
+      "score": 0.40625
+    },
+    "promoted": false
+  },
+  {
+    "iteration": 14,
+    "loss": 2.713671796662467,
+    "buffer": 10643,
+    "selfplay_seconds": 4.8920805000234395,
+    "games_per_second": 13.082368534142756,
+    "positions_generated": 701,
+    "search_simulations": 44864,
+    "gate": {
+      "wins": 9,
+      "draws": 0,
+      "losses": 7,
+      "score": 0.5625
+    },
+    "promoted": true
+  },
+  {
+    "iteration": 15,
+    "loss": 2.642383187157767,
+    "buffer": 11382,
+    "selfplay_seconds": 5.06751299998723,
+    "games_per_second": 12.629469327490877,
+    "positions_generated": 739,
+    "search_simulations": 47296,
+    "gate": {
+      "wins": 6,
+      "draws": 2,
+      "losses": 8,
+      "score": 0.4375
+    },
+    "promoted": false
+  },
+  {
+    "iteration": 16,
+    "loss": 2.635627729552133,
+    "buffer": 12138,
+    "selfplay_seconds": 9.649069399922155,
+    "games_per_second": 6.632763984526459,
+    "positions_generated": 756,
+    "search_simulations": 48384,
+    "gate": {
+      "wins": 6,
+      "draws": 5,
+      "losses": 5,
+      "score": 0.53125
+    },
+    "promoted": false
+  },
+  {
+    "iteration": 17,
+    "loss": 2.579405692645482,
+    "buffer": 12896,
+    "selfplay_seconds": 8.398634599987417,
+    "games_per_second": 7.620286278450057,
+    "positions_generated": 758,
+    "search_simulations": 48512,
+    "gate": {
+      "wins": 7,
+      "draws": 2,
+      "losses": 7,
+      "score": 0.5
+    },
+    "promoted": false
+  },
+  {
+    "iteration": 18,
+    "loss": 2.5419558082308087,
+    "buffer": 13695,
+    "selfplay_seconds": 8.019711400032975,
+    "games_per_second": 7.980337048006098,
+    "positions_generated": 799,
+    "search_simulations": 51136,
+    "gate": {
+      "wins": 8,
+      "draws": 2,
+      "losses": 6,
+      "score": 0.5625
+    },
+    "promoted": true
+  },
+  {
+    "iteration": 19,
+    "loss": 2.5086603198732647,
+    "buffer": 14370,
+    "selfplay_seconds": 6.977278200094588,
+    "games_per_second": 9.172631241668475,
+    "positions_generated": 675,
+    "search_simulations": 43200,
+    "gate": {
+      "wins": 7,
+      "draws": 4,
+      "losses": 5,
+      "score": 0.5625
+    },
+    "promoted": true
+  },
+  {
+    "iteration": 20,
+    "loss": 2.4537535667419434,
+    "buffer": 15112,
+    "selfplay_seconds": 6.893328999984078,
+    "games_per_second": 9.28433852499247,
+    "positions_generated": 742,
+    "search_simulations": 47488,
+    "gate": {
+      "wins": 6,
+      "draws": 3,
+      "losses": 7,
+      "score": 0.46875
+    },
+    "promoted": false
+  }
+]

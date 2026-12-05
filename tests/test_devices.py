@@ -6,14 +6,21 @@ from pathlib import Path
 from unittest.mock import patch
 
 import numpy as np
-import torch
+
+try:
+    import torch
+except ImportError:
+    torch = None
 
 from selfplay.checkpoint import restore_training, save_training
-from selfplay.devices import available, resolve_device
+
+if torch is not None:
+    from selfplay.devices import available, resolve_device
+    from selfplay.torch_model import TorchModel
 from selfplay.game import State
-from selfplay.torch_model import TorchModel
 
 
+@unittest.skipIf(torch is None, "Optional torch dependency")
 class DeviceTests(unittest.TestCase):
     def test_auto_and_explicit_failure(self):
         with (

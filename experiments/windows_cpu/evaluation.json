@@ -1,0 +1,53 @@
+{
+  "config": {
+    "candidate": "experiments/windows_cpu/best.pt",
+    "baseline": "experiments/windows_cpu/initial.pt",
+    "k": 4,
+    "pairs": 25,
+    "budgets": [
+      16,
+      64
+    ],
+    "seed": 98321,
+    "backend": "native",
+    "output": "experiments/windows_cpu/evaluation.json"
+  },
+  "results": [
+    {
+      "opponent": "initial",
+      "budget": 16,
+      "seconds": 0.9594349999679253,
+      "wins": 16,
+      "draws": 0,
+      "losses": 34,
+      "score": 0.32
+    },
+    {
+      "opponent": "rollout",
+      "budget": 16,
+      "seconds": 1.2332159000216052,
+      "wins": 26,
+      "draws": 0,
+      "losses": 24,
+      "score": 0.52
+    },
+    {
+      "opponent": "initial",
+      "budget": 64,
+      "seconds": 2.7242456999374554,
+      "wins": 49,
+      "draws": 0,
+      "losses": 1,
+      "score": 0.98
+    },
+    {
+      "opponent": "rollout",
+      "budget": 64,
+      "seconds": 4.743105500005186,
+      "wins": 43,
+      "draws": 0,
+      "losses": 7,
+      "score": 0.86
+    }
+  ]
+}

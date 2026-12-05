@@ -18,7 +18,7 @@ without expert move labels.
 
 ## Demo in two minutes
 
-Requires Python 3.10–3.12, with PyTorch available for your platform.
+Requires Python 3.10 or later, with PyTorch available for your platform. CI tests Python 3.12; Windows CPU was also tested on Python 3.14.
 
 ```sh
 python -m pip install -r requirements-torch.txt
@@ -221,7 +221,7 @@ See [raw results](experiments/timed_tournament.json).
 
 ### Longer GPU experiments
 
-After building the native library and installing CUDA-enabled PyTorch:
+After building the native library and installing CUDA- or XPU-enabled PyTorch:
 
 ```sh
 python scripts/train_gpu.py --preset 5x5 --output runs/gpu_5x5
@@ -229,8 +229,8 @@ python scripts/train_gpu.py --preset 9x9 --output runs/gpu_9x9
 python scripts/train_gpu.py --preset 9x9 --output runs/gpu_9x9 --resume runs/gpu_9x9/training.pt --iterations 200
 ```
 
-These are proposed training budgets, not measured GPU results. CUDA is
-checked before launching. The launcher can be verified without CUDA using
+These are proposed training budgets, not measured GPU results. The accelerator is
+checked before launching; select Intel Arc with `--device xpu`. The launcher can be verified on CPU using
 `python scripts/train_gpu.py --preset smoke --output runs/release_smoke`.
 
 ### Windows and Intel Arc
@@ -238,3 +238,10 @@ checked before launching. The launcher can be verified without CUDA using
 CPU, CUDA and Intel XPU are selectable with `--device`; see the
 [Windows/XPU guide](docs/windows-xpu.md) for isolated installation,
 Windows native builds, synchronized benchmarks and current local limitations.
+
+CPU training completed for 20 iterations (1,280 games), with a tested
+checkpoint resume and independent fixed-budget and matched-time evaluations.
+See [Windows CPU results](experiments/windows_cpu/README.md). At 64 simulations
+the checkpoint scored 98% against its initial network and 86% against rollout
+MCTS over 50 games each. Low-budget regression and the loss to alpha-beta
+under matched time are documented alongside these results.
