@@ -63,6 +63,18 @@ python -m selfplay.demo --model experiments/windows_cpu/best.pt
 
 The server is intended for local use, not public deployment.
 
+For the CNN and rollout search modes, the arena shows integer root visit
+counts alongside the normalized distribution; the value remains the raw CNN
+estimate for the side to move. The policy-only and alpha-beta modes do not
+report simulated visit counts. New game can reset the board while analysis
+is outstanding; replies from the previous game are ignored.
+
+Optional lightweight JavaScript state-machine check (Node.js 18+): start the
+server above, then run `node scripts/check_arena.js http://127.0.0.1:8765`
+from the repository root. This checks actual checkpoint HTTP inference,
+terminal/occupied cells, side switching, and stale responses without a real
+browser; visual layout is not covered.
+
 ## Architecture
 
 ```mermaid

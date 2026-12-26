@@ -50,6 +50,11 @@ def analyze(model, moves, budget, agent="trained", seed=42, search_fn=search):
         {
             "policy": policy,
             "visits": pi,
+            "visit_counts": (
+                {a: round(p * budget) for a, p in pi.items()}
+                if agent in ("trained", "rollout")
+                else None
+            ),
             "value": value,
             "move": max(pi, key=pi.get),
             "latency_ms": 1000 * (time.perf_counter() - start),
@@ -113,6 +118,8 @@ def main():
     import torch
 
     torch.set_num_threads(1)
+    if not Path(a.model).is_file():
+        p.error(f"Checkpoint not found: {a.model}")
     model = load_model(a.model)
     if model.size != 5:
         p.error("Demo expects a 5x5 connect-four checkpoint")

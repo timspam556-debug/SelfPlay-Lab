@@ -10,12 +10,18 @@ class DemoTests(unittest.TestCase):
         self.assertEqual(result["board"][12], 1)
         self.assertNotEqual(result["move"], 12)
         self.assertAlmostEqual(sum(result["visits"].values()), 1)
+        self.assertEqual(sum(result["visit_counts"].values()), 8)
+        self.assertIsNone(analyze(Model(5), [12], 8, agent="policy")["visit_counts"])
 
     def test_bad_history(self):
         with self.assertRaises(ValueError):
             analyze(Model(5), [12, 12], 8)
         with self.assertRaises(ValueError):
             analyze(Model(5), [], 513)
+        terminal = [0, 5, 1, 6, 2, 7, 3]
+        self.assertEqual(analyze(Model(5), terminal, 8)["outcome"], 1)
+        with self.assertRaises(ValueError):
+            analyze(Model(5), terminal + [8], 8)
 
     def test_http(self):
         import json
