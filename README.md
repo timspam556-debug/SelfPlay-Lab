@@ -7,6 +7,40 @@ games, combining a C++17 PUCT engine with batched PyTorch inference.
 The agent learns from self-play outcomes and search visit distributions,
 without expert move labels.
 
+## Engineering highlights
+
+- **Batch search without changing tree semantics.** To reduce Python overhead
+  and neural inference calls, C++ owns independent PUCT trees and advances each
+  one simulation at a time; a C ABI batches their pending leaves for the same
+  PyTorch evaluator. This avoids virtual loss and stale statistics within a
+  tree. [Native engine](native/search.cpp) · [Python reference](selfplay/batched.py) ·
+  [Parity tests](tests/test_native.py). All nine paired runs produced identical
+  training-example arrays; at 32 concurrent games, median generation throughput
+  was 35.32 vs 16.24 games/s (2.17×) on a shared CPU VM. This is a fixed-workload
+  result, not a single-game latency or end-to-end training claim.
+  [Raw measurements and reproduction](experiments/portfolio_cpu/README.md).
+- **Learning targets stay consistent with game rules.** PUCT visit distributions
+  supervise the policy, while terminal outcomes supervise the value from the
+  active player's perspective. Illegal moves are masked; rotations and
+  reflections transform the input, legal mask and target together. No oracle
+  move labels are used for training.
+  [Target generation](selfplay/batch_train.py) · [Alignment test](tests/test_augment.py) ·
+  [NumPy learner](selfplay/model.py) · [PyTorch learner](selfplay/torch_model.py).
+  Exact 3×3 oracle optimal-move accuracy rose
+  from 73% to 88% at 32 simulations in one historical NumPy training run;
+  this is not an isolated augmentation ablation or a held-out result.
+  [Experiment history](docs/experiment-history.md).
+- **Promotion based on play, not just training loss.** When gated training
+  is enabled, a frozen champion generates data; a candidate is promoted only
+  after meeting a
+  configurable score threshold on paired openings with swapped colors.
+  [Training loop](selfplay/batch_train.py) · [Promotion arena](selfplay/gate.py).
+  A separate 144-game checkpoint study exposed the budget trade-off: against
+  its initial CNN, the seed-42 checkpoint scored 20.83% at 16 simulations but
+  100% on the 12 sampled opening pairs at 64 simulations. Small-sample
+  promotion is a heuristic, not a guarantee of stronger play.
+  [Paired evaluation and limitations](experiments/portfolio_cpu/README.md#fixed-budget-paired-evaluation).
+
 ## Project status
 
 The latest Windows CPU run completed 20 training iterations (1,280 games).
