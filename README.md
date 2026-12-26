@@ -202,6 +202,11 @@ Both seeds show a low-budget regression (16 simulations), so the finding
 is not limited to a single initialization. Two seeds are still insufficient
 for a precise estimate of training variance.
 
+A separate [paired evaluation of the seed-42 checkpoint](experiments/portfolio_cpu/README.md#fixed-budget-paired-evaluation)
+records 144 complete games from 12 common paired openings at budgets 16, 64
+and 128. It reproduces the low-budget weakness, includes opening-pair bootstrap
+intervals, and analyzes a missed winning move. No new training was conducted.
+
 Approximate single-position latency calibration matched CNN PUCT at 64
 simulations (23.36 ms median) to rollout MCTS at 256 (19.20 ms median).
 The CNN scored 67.5% across 60 paired-opening games. This is not strictly

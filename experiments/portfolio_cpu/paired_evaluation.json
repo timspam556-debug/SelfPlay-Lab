@@ -1,0 +1,2652 @@
+{
+  "checkpoints": {
+    "candidate": {
+      "path": "experiments/native_gated/best.pt",
+      "sha256": "c7dff84289b328ce3c7938dd2a6a8f92aebab2fe76249e3aa8b492614a6e54d4"
+    },
+    "initial": {
+      "path": "experiments/native_gated/initial.pt",
+      "sha256": "ebde1d64e41915bf684971df4a41e48706de1ecb56bf7daeb49031ffd2acbc62"
+    }
+  },
+  "opening_seed": 98321,
+  "rollout_seed": 98322,
+  "bootstrap_seed": 98323,
+  "bootstrap_repetitions": 5000,
+  "training_seeds_evaluated": 1,
+  "torch": "2.9.1+cpu",
+  "numpy": "2.5.5",
+  "pairs": 12,
+  "results": [
+    {
+      "budget": 16,
+      "opponent": "initial",
+      "wins": 5,
+      "draws": 0,
+      "losses": 19,
+      "pairs": 12,
+      "score": 0.20833333333333334,
+      "paired_bootstrap_95": [
+        0.08333333333333333,
+        0.3333333333333333
+      ],
+      "games": [
+        {
+          "pair": 0,
+          "candidate_side": 1,
+          "moves": [
+            13,
+            3,
+            12,
+            0,
+            11,
+            1,
+            17,
+            2
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 0,
+          "candidate_side": -1,
+          "moves": [
+            13,
+            3,
+            0,
+            11,
+            1,
+            16,
+            2,
+            12,
+            4,
+            17,
+            9,
+            18,
+            19,
+            7,
+            14
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 1,
+          "candidate_side": 1,
+          "moves": [
+            4,
+            21,
+            12,
+            0,
+            11,
+            1,
+            13,
+            2,
+            17,
+            3
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 1,
+          "candidate_side": -1,
+          "moves": [
+            4,
+            21,
+            0,
+            18,
+            1,
+            17,
+            2,
+            19,
+            3
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 2,
+          "candidate_side": 1,
+          "moves": [
+            16,
+            7,
+            6,
+            0,
+            12,
+            1,
+            11,
+            2,
+            13,
+            3
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 2,
+          "candidate_side": -1,
+          "moves": [
+            16,
+            7,
+            0,
+            12,
+            1,
+            17,
+            2,
+            13,
+            3
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 3,
+          "candidate_side": 1,
+          "moves": [
+            2,
+            11,
+            12,
+            0,
+            17,
+            1,
+            7
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 3,
+          "candidate_side": -1,
+          "moves": [
+            2,
+            11,
+            0,
+            12,
+            1,
+            13,
+            3
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 4,
+          "candidate_side": 1,
+          "moves": [
+            1,
+            13,
+            11,
+            0,
+            16,
+            2,
+            12,
+            3,
+            6
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 4,
+          "candidate_side": -1,
+          "moves": [
+            1,
+            13,
+            0,
+            12,
+            2,
+            11,
+            3
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 5,
+          "candidate_side": 1,
+          "moves": [
+            19,
+            5,
+            12,
+            0,
+            7,
+            1,
+            17,
+            2,
+            16,
+            3
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 5,
+          "candidate_side": -1,
+          "moves": [
+            19,
+            5,
+            0,
+            8,
+            1,
+            12,
+            2,
+            13,
+            3
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 6,
+          "candidate_side": 1,
+          "moves": [
+            12,
+            21,
+            11,
+            0,
+            13,
+            1,
+            17,
+            2,
+            7,
+            3
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 6,
+          "candidate_side": -1,
+          "moves": [
+            12,
+            21,
+            0,
+            1,
+            2,
+            17,
+            3,
+            16,
+            4,
+            18,
+            9,
+            19
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 7,
+          "candidate_side": 1,
+          "moves": [
+            6,
+            0,
+            12,
+            1,
+            13,
+            2,
+            11,
+            3
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 7,
+          "candidate_side": -1,
+          "moves": [
+            6,
+            0,
+            1,
+            16,
+            2,
+            11,
+            3,
+            17,
+            4
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 8,
+          "candidate_side": 1,
+          "moves": [
+            15,
+            4,
+            12,
+            0,
+            17,
+            1,
+            7,
+            2,
+            18,
+            3
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 8,
+          "candidate_side": -1,
+          "moves": [
+            15,
+            4,
+            0,
+            1,
+            2,
+            3,
+            5,
+            13,
+            10
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 9,
+          "candidate_side": 1,
+          "moves": [
+            6,
+            14,
+            12,
+            0,
+            7,
+            1,
+            17,
+            2,
+            13,
+            3
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 9,
+          "candidate_side": -1,
+          "moves": [
+            6,
+            14,
+            0,
+            1,
+            3,
+            7,
+            2,
+            11,
+            4,
+            12,
+            9,
+            13
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 10,
+          "candidate_side": 1,
+          "moves": [
+            18,
+            16,
+            12,
+            0,
+            13,
+            1,
+            11,
+            2,
+            8,
+            3
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 10,
+          "candidate_side": -1,
+          "moves": [
+            18,
+            16,
+            0,
+            11,
+            1,
+            13,
+            2,
+            12,
+            3
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 11,
+          "candidate_side": 1,
+          "moves": [
+            18,
+            14,
+            12,
+            0,
+            11,
+            1,
+            13,
+            2,
+            17,
+            3
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 11,
+          "candidate_side": -1,
+          "moves": [
+            18,
+            14,
+            0,
+            12,
+            1,
+            13,
+            2,
+            11
+          ],
+          "candidate_outcome": 1
+        }
+      ]
+    },
+    {
+      "budget": 16,
+      "opponent": "rollout",
+      "wins": 9,
+      "draws": 1,
+      "losses": 14,
+      "pairs": 12,
+      "score": 0.3958333333333333,
+      "paired_bootstrap_95": [
+        0.25,
+        0.5416666666666666
+      ],
+      "games": [
+        {
+          "pair": 0,
+          "candidate_side": 1,
+          "moves": [
+            13,
+            3,
+            12,
+            4,
+            11,
+            1,
+            17,
+            2
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 0,
+          "candidate_side": -1,
+          "moves": [
+            13,
+            3,
+            1,
+            7,
+            8,
+            16,
+            9,
+            11,
+            18,
+            15
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 1,
+          "candidate_side": 1,
+          "moves": [
+            4,
+            21,
+            12,
+            7,
+            11,
+            8,
+            13,
+            3,
+            14
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 1,
+          "candidate_side": -1,
+          "moves": [
+            4,
+            21,
+            2,
+            18,
+            1,
+            16,
+            3
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 2,
+          "candidate_side": 1,
+          "moves": [
+            16,
+            7,
+            6,
+            3,
+            12,
+            5,
+            11,
+            0,
+            13,
+            15,
+            1
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 2,
+          "candidate_side": -1,
+          "moves": [
+            16,
+            7,
+            3,
+            6,
+            0,
+            12,
+            17,
+            8,
+            1,
+            13,
+            2
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 3,
+          "candidate_side": 1,
+          "moves": [
+            2,
+            11,
+            12,
+            6,
+            7,
+            1,
+            17
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 3,
+          "candidate_side": -1,
+          "moves": [
+            2,
+            11,
+            4,
+            12,
+            1,
+            13,
+            3
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 4,
+          "candidate_side": 1,
+          "moves": [
+            1,
+            13,
+            11,
+            9,
+            16,
+            4,
+            12,
+            14,
+            6
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 4,
+          "candidate_side": -1,
+          "moves": [
+            1,
+            13,
+            2,
+            12,
+            8,
+            11,
+            14,
+            17,
+            6,
+            7,
+            4,
+            18,
+            3
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 5,
+          "candidate_side": 1,
+          "moves": [
+            19,
+            5,
+            12,
+            9,
+            7,
+            11,
+            17,
+            16,
+            22
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 5,
+          "candidate_side": -1,
+          "moves": [
+            19,
+            5,
+            0,
+            8,
+            11,
+            12,
+            7,
+            17,
+            4,
+            16,
+            13,
+            18,
+            1
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 6,
+          "candidate_side": 1,
+          "moves": [
+            12,
+            21,
+            11,
+            8,
+            13,
+            7,
+            17,
+            9,
+            6,
+            10,
+            16,
+            5,
+            1
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 6,
+          "candidate_side": -1,
+          "moves": [
+            12,
+            21,
+            3,
+            17,
+            6,
+            16,
+            1,
+            18,
+            2,
+            15
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 7,
+          "candidate_side": 1,
+          "moves": [
+            6,
+            0,
+            12,
+            13,
+            7,
+            4,
+            17,
+            19,
+            11,
+            14,
+            16,
+            9
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 7,
+          "candidate_side": -1,
+          "moves": [
+            6,
+            0,
+            2,
+            7,
+            3,
+            12,
+            1,
+            17,
+            4
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 8,
+          "candidate_side": 1,
+          "moves": [
+            15,
+            4,
+            12,
+            14,
+            17,
+            1,
+            7,
+            6,
+            11,
+            8,
+            18,
+            16,
+            13,
+            0,
+            22
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 8,
+          "candidate_side": -1,
+          "moves": [
+            15,
+            4,
+            0,
+            1,
+            5,
+            16,
+            3,
+            18,
+            10
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 9,
+          "candidate_side": 1,
+          "moves": [
+            6,
+            14,
+            12,
+            2,
+            17,
+            0,
+            7,
+            1,
+            13,
+            3
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 9,
+          "candidate_side": -1,
+          "moves": [
+            6,
+            14,
+            0,
+            1,
+            3,
+            7,
+            5,
+            12,
+            10,
+            17,
+            15
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 10,
+          "candidate_side": 1,
+          "moves": [
+            18,
+            16,
+            12,
+            2,
+            13,
+            1,
+            11,
+            0,
+            8,
+            3
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 10,
+          "candidate_side": -1,
+          "moves": [
+            18,
+            16,
+            1,
+            11,
+            7,
+            12,
+            5,
+            13,
+            0,
+            17,
+            3,
+            6,
+            2
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 11,
+          "candidate_side": 1,
+          "moves": [
+            18,
+            14,
+            12,
+            2,
+            11,
+            16,
+            13,
+            3,
+            17,
+            1,
+            7,
+            0
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 11,
+          "candidate_side": -1,
+          "moves": [
+            18,
+            14,
+            3,
+            1,
+            4,
+            6,
+            2,
+            16,
+            11,
+            12,
+            8,
+            13,
+            7,
+            17,
+            10,
+            15,
+            0,
+            19,
+            9,
+            5,
+            20,
+            23,
+            21,
+            22,
+            24
+          ],
+          "candidate_outcome": 0
+        }
+      ]
+    },
+    {
+      "budget": 64,
+      "opponent": "initial",
+      "wins": 24,
+      "draws": 0,
+      "losses": 0,
+      "pairs": 12,
+      "score": 1.0,
+      "paired_bootstrap_95": [
+        1.0,
+        1.0
+      ],
+      "games": [
+        {
+          "pair": 0,
+          "candidate_side": 1,
+          "moves": [
+            13,
+            3,
+            12,
+            11,
+            7,
+            5,
+            17,
+            9,
+            18,
+            19,
+            16,
+            0,
+            6,
+            2,
+            15
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 0,
+          "candidate_side": -1,
+          "moves": [
+            13,
+            3,
+            5,
+            11,
+            9,
+            16,
+            19,
+            6,
+            1,
+            21
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 1,
+          "candidate_side": 1,
+          "moves": [
+            4,
+            21,
+            12,
+            11,
+            7,
+            5,
+            17,
+            9,
+            2
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 1,
+          "candidate_side": -1,
+          "moves": [
+            4,
+            21,
+            5,
+            12,
+            11,
+            17,
+            19,
+            7,
+            9,
+            22
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 2,
+          "candidate_side": 1,
+          "moves": [
+            16,
+            7,
+            17,
+            11,
+            18,
+            19,
+            15
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 2,
+          "candidate_side": -1,
+          "moves": [
+            16,
+            7,
+            5,
+            12,
+            11,
+            17,
+            19,
+            22
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 3,
+          "candidate_side": 1,
+          "moves": [
+            2,
+            11,
+            12,
+            5,
+            17,
+            19,
+            7
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 3,
+          "candidate_side": -1,
+          "moves": [
+            2,
+            11,
+            9,
+            12,
+            5,
+            13,
+            19,
+            17,
+            4,
+            14
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 4,
+          "candidate_side": 1,
+          "moves": [
+            1,
+            13,
+            11,
+            9,
+            16,
+            19,
+            6
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 4,
+          "candidate_side": -1,
+          "moves": [
+            1,
+            13,
+            11,
+            18,
+            19,
+            8,
+            23,
+            3
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 5,
+          "candidate_side": 1,
+          "moves": [
+            19,
+            5,
+            12,
+            9,
+            7,
+            11,
+            17,
+            0,
+            16,
+            21,
+            18
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 5,
+          "candidate_side": -1,
+          "moves": [
+            19,
+            5,
+            11,
+            12,
+            9,
+            7,
+            0,
+            17,
+            23,
+            13,
+            1,
+            8,
+            6,
+            22
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 6,
+          "candidate_side": 1,
+          "moves": [
+            12,
+            21,
+            11,
+            9,
+            13,
+            19,
+            7,
+            5,
+            17,
+            0,
+            16,
+            1,
+            6,
+            2,
+            14
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 6,
+          "candidate_side": -1,
+          "moves": [
+            12,
+            21,
+            11,
+            13,
+            19,
+            8,
+            9,
+            18,
+            23,
+            3
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 7,
+          "candidate_side": 1,
+          "moves": [
+            6,
+            0,
+            12,
+            11,
+            7,
+            5,
+            17,
+            9,
+            13,
+            19,
+            8,
+            23,
+            18,
+            3,
+            16,
+            4,
+            15
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 7,
+          "candidate_side": -1,
+          "moves": [
+            6,
+            0,
+            11,
+            12,
+            5,
+            16,
+            19,
+            7,
+            9,
+            17,
+            23,
+            2
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 8,
+          "candidate_side": 1,
+          "moves": [
+            15,
+            4,
+            12,
+            11,
+            17,
+            9,
+            7,
+            5,
+            18,
+            19,
+            16
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 8,
+          "candidate_side": -1,
+          "moves": [
+            15,
+            4,
+            11,
+            12,
+            5,
+            17,
+            19,
+            7,
+            9,
+            2
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 9,
+          "candidate_side": 1,
+          "moves": [
+            6,
+            14,
+            12,
+            11,
+            7,
+            5,
+            17,
+            9,
+            18,
+            0,
+            16,
+            19,
+            15
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 9,
+          "candidate_side": -1,
+          "moves": [
+            6,
+            14,
+            5,
+            8,
+            9,
+            18,
+            11,
+            13,
+            23,
+            3
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 10,
+          "candidate_side": 1,
+          "moves": [
+            18,
+            16,
+            12,
+            11,
+            6,
+            0,
+            7,
+            5,
+            17,
+            9,
+            13,
+            19,
+            8,
+            3,
+            22
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 10,
+          "candidate_side": -1,
+          "moves": [
+            18,
+            16,
+            11,
+            12,
+            5,
+            17,
+            9,
+            7,
+            19,
+            8,
+            4,
+            2
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 11,
+          "candidate_side": 1,
+          "moves": [
+            18,
+            14,
+            12,
+            11,
+            17,
+            5,
+            7,
+            9,
+            13,
+            19,
+            22
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 11,
+          "candidate_side": -1,
+          "moves": [
+            18,
+            14,
+            5,
+            12,
+            9,
+            13,
+            11,
+            17,
+            19,
+            7,
+            0,
+            8,
+            1,
+            22
+          ],
+          "candidate_outcome": 1
+        }
+      ]
+    },
+    {
+      "budget": 64,
+      "opponent": "rollout",
+      "wins": 20,
+      "draws": 0,
+      "losses": 4,
+      "pairs": 12,
+      "score": 0.8333333333333334,
+      "paired_bootstrap_95": [
+        0.7083333333333334,
+        0.9583333333333334
+      ],
+      "games": [
+        {
+          "pair": 0,
+          "candidate_side": 1,
+          "moves": [
+            13,
+            3,
+            12,
+            14,
+            11,
+            7,
+            17,
+            9,
+            18,
+            15,
+            8,
+            0,
+            16,
+            24,
+            19
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 0,
+          "candidate_side": -1,
+          "moves": [
+            13,
+            3,
+            4,
+            16,
+            0,
+            11,
+            18,
+            6,
+            1,
+            21
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 1,
+          "candidate_side": 1,
+          "moves": [
+            4,
+            21,
+            12,
+            0,
+            17,
+            3,
+            7,
+            18,
+            13,
+            2,
+            22
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 1,
+          "candidate_side": -1,
+          "moves": [
+            4,
+            21,
+            9,
+            12,
+            11,
+            7,
+            22,
+            17,
+            16,
+            2
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 2,
+          "candidate_side": 1,
+          "moves": [
+            16,
+            7,
+            17,
+            11,
+            18,
+            10,
+            12,
+            1,
+            15
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 2,
+          "candidate_side": -1,
+          "moves": [
+            16,
+            7,
+            5,
+            12,
+            0,
+            17,
+            2,
+            13,
+            1,
+            22
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 3,
+          "candidate_side": 1,
+          "moves": [
+            2,
+            11,
+            12,
+            13,
+            17,
+            7,
+            18,
+            0,
+            16,
+            19,
+            15
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 3,
+          "candidate_side": -1,
+          "moves": [
+            2,
+            11,
+            7,
+            12,
+            9,
+            13,
+            1,
+            17,
+            19,
+            14
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 4,
+          "candidate_side": 1,
+          "moves": [
+            1,
+            13,
+            11,
+            16,
+            7,
+            18,
+            8,
+            17,
+            5,
+            15
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 4,
+          "candidate_side": -1,
+          "moves": [
+            1,
+            13,
+            6,
+            11,
+            14,
+            12,
+            23,
+            7,
+            9,
+            17,
+            19,
+            22
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 5,
+          "candidate_side": 1,
+          "moves": [
+            19,
+            5,
+            12,
+            16,
+            11,
+            0,
+            13,
+            14,
+            10
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 5,
+          "candidate_side": -1,
+          "moves": [
+            19,
+            5,
+            8,
+            11,
+            9,
+            6,
+            4,
+            16,
+            14
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 6,
+          "candidate_side": 1,
+          "moves": [
+            12,
+            21,
+            11,
+            13,
+            7,
+            15,
+            17,
+            2,
+            22
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 6,
+          "candidate_side": -1,
+          "moves": [
+            12,
+            21,
+            9,
+            17,
+            1,
+            16,
+            5,
+            18,
+            8,
+            19
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 7,
+          "candidate_side": 1,
+          "moves": [
+            6,
+            0,
+            12,
+            7,
+            11,
+            16,
+            13,
+            24,
+            17,
+            21,
+            14
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 7,
+          "candidate_side": -1,
+          "moves": [
+            6,
+            0,
+            11,
+            12,
+            4,
+            16,
+            7,
+            8,
+            15,
+            20
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 8,
+          "candidate_side": 1,
+          "moves": [
+            15,
+            4,
+            12,
+            20,
+            17,
+            18,
+            7,
+            8,
+            22
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 8,
+          "candidate_side": -1,
+          "moves": [
+            15,
+            4,
+            6,
+            5,
+            3,
+            12,
+            11,
+            20,
+            2,
+            7,
+            1,
+            16,
+            0
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 9,
+          "candidate_side": 1,
+          "moves": [
+            6,
+            14,
+            12,
+            19,
+            7,
+            9,
+            8,
+            4
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 9,
+          "candidate_side": -1,
+          "moves": [
+            6,
+            14,
+            3,
+            11,
+            2,
+            12,
+            8,
+            13
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 10,
+          "candidate_side": 1,
+          "moves": [
+            18,
+            16,
+            12,
+            6,
+            11,
+            7,
+            13,
+            22,
+            8,
+            0,
+            17,
+            10,
+            3
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 10,
+          "candidate_side": -1,
+          "moves": [
+            18,
+            16,
+            0,
+            11,
+            12,
+            6,
+            1,
+            21
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 11,
+          "candidate_side": 1,
+          "moves": [
+            18,
+            14,
+            12,
+            23,
+            17,
+            1,
+            7,
+            24,
+            11,
+            2,
+            13,
+            9,
+            22
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 11,
+          "candidate_side": -1,
+          "moves": [
+            18,
+            14,
+            6,
+            12,
+            13,
+            8,
+            22,
+            7,
+            1,
+            17,
+            24,
+            2
+          ],
+          "candidate_outcome": 1
+        }
+      ]
+    },
+    {
+      "budget": 128,
+      "opponent": "initial",
+      "wins": 23,
+      "draws": 0,
+      "losses": 1,
+      "pairs": 12,
+      "score": 0.9583333333333334,
+      "paired_bootstrap_95": [
+        0.875,
+        1.0
+      ],
+      "games": [
+        {
+          "pair": 0,
+          "candidate_side": 1,
+          "moves": [
+            13,
+            3,
+            12,
+            11,
+            7,
+            5,
+            17,
+            19,
+            18,
+            0,
+            16,
+            2,
+            15
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 0,
+          "candidate_side": -1,
+          "moves": [
+            13,
+            3,
+            5,
+            16,
+            11,
+            12,
+            9,
+            17,
+            19,
+            7,
+            2,
+            8,
+            4,
+            22
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 1,
+          "candidate_side": 1,
+          "moves": [
+            4,
+            21,
+            12,
+            11,
+            7,
+            5,
+            17,
+            23,
+            22
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 1,
+          "candidate_side": -1,
+          "moves": [
+            4,
+            21,
+            5,
+            12,
+            11,
+            17,
+            9,
+            7,
+            6,
+            22
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 2,
+          "candidate_side": 1,
+          "moves": [
+            16,
+            7,
+            17,
+            11,
+            18,
+            19,
+            15
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 2,
+          "candidate_side": -1,
+          "moves": [
+            16,
+            7,
+            5,
+            12,
+            11,
+            17,
+            0,
+            22
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 3,
+          "candidate_side": 1,
+          "moves": [
+            2,
+            11,
+            12,
+            5,
+            17,
+            19,
+            7
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 3,
+          "candidate_side": -1,
+          "moves": [
+            2,
+            11,
+            9,
+            12,
+            5,
+            13,
+            19,
+            17,
+            0,
+            7,
+            1,
+            14
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 4,
+          "candidate_side": 1,
+          "moves": [
+            1,
+            13,
+            6,
+            5,
+            11,
+            9,
+            16
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 4,
+          "candidate_side": -1,
+          "moves": [
+            1,
+            13,
+            11,
+            18,
+            9,
+            8,
+            7,
+            3
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 5,
+          "candidate_side": 1,
+          "moves": [
+            19,
+            5,
+            12,
+            9,
+            7,
+            11,
+            17,
+            0,
+            16,
+            8,
+            18
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 5,
+          "candidate_side": -1,
+          "moves": [
+            19,
+            5,
+            11,
+            12,
+            9,
+            7,
+            0,
+            17,
+            1,
+            22
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 6,
+          "candidate_side": 1,
+          "moves": [
+            12,
+            21,
+            11,
+            9,
+            13,
+            19,
+            7,
+            0,
+            17,
+            6,
+            16,
+            20,
+            8,
+            4,
+            22
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 6,
+          "candidate_side": -1,
+          "moves": [
+            12,
+            21,
+            11,
+            13,
+            19,
+            17,
+            9,
+            16,
+            0,
+            18,
+            5,
+            15
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 7,
+          "candidate_side": 1,
+          "moves": [
+            6,
+            0,
+            12,
+            11,
+            7,
+            5,
+            17,
+            19,
+            8,
+            9,
+            13,
+            2,
+            18,
+            3,
+            22
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 7,
+          "candidate_side": -1,
+          "moves": [
+            6,
+            0,
+            11,
+            12,
+            5,
+            16,
+            19,
+            7,
+            9,
+            17,
+            2,
+            18,
+            1,
+            15
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 8,
+          "candidate_side": 1,
+          "moves": [
+            15,
+            4,
+            12,
+            11,
+            17,
+            5,
+            7,
+            9,
+            18,
+            2,
+            16
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 8,
+          "candidate_side": -1,
+          "moves": [
+            15,
+            4,
+            11,
+            1,
+            5,
+            17,
+            0,
+            16,
+            10
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 9,
+          "candidate_side": 1,
+          "moves": [
+            6,
+            14,
+            7,
+            11,
+            12,
+            5,
+            17,
+            0,
+            13,
+            4,
+            18,
+            2,
+            16,
+            19,
+            15
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 9,
+          "candidate_side": -1,
+          "moves": [
+            6,
+            14,
+            5,
+            8,
+            9,
+            12,
+            11,
+            16,
+            4,
+            20
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 10,
+          "candidate_side": 1,
+          "moves": [
+            18,
+            16,
+            13,
+            11,
+            8,
+            0,
+            3
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 10,
+          "candidate_side": -1,
+          "moves": [
+            18,
+            16,
+            11,
+            12,
+            5,
+            8,
+            4,
+            20
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 11,
+          "candidate_side": 1,
+          "moves": [
+            18,
+            14,
+            12,
+            11,
+            17,
+            5,
+            7,
+            9,
+            13,
+            19,
+            22
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 11,
+          "candidate_side": -1,
+          "moves": [
+            18,
+            14,
+            5,
+            12,
+            9,
+            11,
+            6,
+            13
+          ],
+          "candidate_outcome": 1
+        }
+      ]
+    },
+    {
+      "budget": 128,
+      "opponent": "rollout",
+      "wins": 18,
+      "draws": 2,
+      "losses": 4,
+      "pairs": 12,
+      "score": 0.7916666666666666,
+      "paired_bootstrap_95": [
+        0.6666666666666666,
+        0.9166666666666666
+      ],
+      "games": [
+        {
+          "pair": 0,
+          "candidate_side": 1,
+          "moves": [
+            13,
+            3,
+            12,
+            24,
+            11,
+            23,
+            17,
+            10,
+            7,
+            20,
+            8,
+            21,
+            22
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 0,
+          "candidate_side": -1,
+          "moves": [
+            13,
+            3,
+            17,
+            7,
+            11,
+            12,
+            9,
+            16,
+            21
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 1,
+          "candidate_side": 1,
+          "moves": [
+            4,
+            21,
+            12,
+            16,
+            11,
+            18,
+            13,
+            10,
+            14
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 1,
+          "candidate_side": -1,
+          "moves": [
+            4,
+            21,
+            6,
+            12,
+            20,
+            11,
+            19,
+            13,
+            2,
+            14
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 2,
+          "candidate_side": 1,
+          "moves": [
+            16,
+            7,
+            17,
+            1,
+            18,
+            13,
+            19
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 2,
+          "candidate_side": -1,
+          "moves": [
+            16,
+            7,
+            6,
+            11,
+            15,
+            12,
+            17,
+            18,
+            13,
+            8,
+            23,
+            5,
+            9,
+            21,
+            19,
+            3,
+            14,
+            4,
+            24
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 3,
+          "candidate_side": 1,
+          "moves": [
+            2,
+            11,
+            12,
+            8,
+            7,
+            17,
+            18,
+            6,
+            16,
+            23,
+            5,
+            20,
+            13,
+            19,
+            22,
+            0,
+            21,
+            4,
+            15,
+            9,
+            14,
+            1,
+            24,
+            3,
+            10
+          ],
+          "candidate_outcome": 0
+        },
+        {
+          "pair": 3,
+          "candidate_side": -1,
+          "moves": [
+            2,
+            11,
+            7,
+            12,
+            9,
+            13,
+            10,
+            14
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 4,
+          "candidate_side": 1,
+          "moves": [
+            1,
+            13,
+            6,
+            18,
+            8,
+            17,
+            7,
+            3,
+            12,
+            15,
+            9
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 4,
+          "candidate_side": -1,
+          "moves": [
+            1,
+            13,
+            17,
+            18,
+            21,
+            8,
+            3,
+            23
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 5,
+          "candidate_side": 1,
+          "moves": [
+            19,
+            5,
+            12,
+            10,
+            7,
+            14,
+            17,
+            13,
+            22
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 5,
+          "candidate_side": -1,
+          "moves": [
+            19,
+            5,
+            18,
+            8,
+            7,
+            12,
+            13,
+            17,
+            1
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 6,
+          "candidate_side": 1,
+          "moves": [
+            12,
+            21,
+            11,
+            5,
+            13,
+            14,
+            7,
+            23,
+            17,
+            4,
+            16,
+            19,
+            2
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 6,
+          "candidate_side": -1,
+          "moves": [
+            12,
+            21,
+            7,
+            17,
+            13,
+            11,
+            18,
+            6,
+            16,
+            8,
+            5,
+            23,
+            22,
+            2,
+            10,
+            1,
+            3,
+            15,
+            9,
+            19,
+            0,
+            24,
+            4,
+            14,
+            20
+          ],
+          "candidate_outcome": 0
+        },
+        {
+          "pair": 7,
+          "candidate_side": 1,
+          "moves": [
+            6,
+            0,
+            12,
+            17,
+            11,
+            16,
+            13,
+            10,
+            18,
+            4,
+            8,
+            19,
+            7,
+            3,
+            5
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 7,
+          "candidate_side": -1,
+          "moves": [
+            6,
+            0,
+            11,
+            12,
+            1,
+            16,
+            17,
+            8,
+            4,
+            20
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 8,
+          "candidate_side": 1,
+          "moves": [
+            15,
+            4,
+            12,
+            16,
+            17,
+            7,
+            11,
+            10,
+            13,
+            8,
+            14
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 8,
+          "candidate_side": -1,
+          "moves": [
+            15,
+            4,
+            2,
+            17,
+            12,
+            18,
+            13,
+            16,
+            5,
+            19
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 9,
+          "candidate_side": 1,
+          "moves": [
+            6,
+            14,
+            7,
+            12,
+            8,
+            9,
+            5
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 9,
+          "candidate_side": -1,
+          "moves": [
+            6,
+            14,
+            18,
+            12,
+            19,
+            11,
+            13,
+            8,
+            7,
+            16,
+            1
+          ],
+          "candidate_outcome": -1
+        },
+        {
+          "pair": 10,
+          "candidate_side": 1,
+          "moves": [
+            18,
+            16,
+            13,
+            3,
+            11,
+            10,
+            8,
+            7,
+            23
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 10,
+          "candidate_side": -1,
+          "moves": [
+            18,
+            16,
+            9,
+            11,
+            13,
+            6,
+            2,
+            21
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 11,
+          "candidate_side": 1,
+          "moves": [
+            18,
+            14,
+            12,
+            11,
+            17,
+            4,
+            7,
+            16,
+            13,
+            3,
+            22
+          ],
+          "candidate_outcome": 1
+        },
+        {
+          "pair": 11,
+          "candidate_side": -1,
+          "moves": [
+            18,
+            14,
+            6,
+            12,
+            7,
+            11,
+            8,
+            13
+          ],
+          "candidate_outcome": 1
+        }
+      ]
+    }
+  ]
+}
