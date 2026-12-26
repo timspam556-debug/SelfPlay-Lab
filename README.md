@@ -122,6 +122,12 @@ Training examples matched exactly on the measured workload. CPU results
 are host-specific. CUDA/XPU device support is implemented but has not been
 validated on GPU hardware in this project.
 
+A separate [26 December CPU replication](experiments/portfolio_cpu/README.md)
+recorded all 18 warmed, interleaved runs: at batch 32, Python 16.24 games/s
+versus native 35.32 games/s (2.17× median ratio). All paired training-example
+arrays matched exactly. Results are descriptive and host-specific; the batch-4
+ranges overlap.
+
 ## Train and reproduce
 
 Build the optional native backend:

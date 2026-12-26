@@ -1,0 +1,301 @@
+{
+  "source_commit": "2872846c91079f79ceaec3945cf81354365b6bec",
+  "checkpoint": "experiments/torch_5x5/latest.pt",
+  "checkpoint_sha256": "588ffa9d29dc92f2c8331914fd5f0a72f2defa5fc39a87ae2649a4427fe0cb39",
+  "python": "3.12.16",
+  "torch": "2.9.1+cpu",
+  "numpy": "2.5.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "logical_cpu_count": 9,
+  "torch_threads": 1,
+  "torch_interop_threads": 1,
+  "env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "simulations": 32,
+  "seed": "0..batch-1",
+  "warmup": "one full generation per backend per batch",
+  "records": [
+    {
+      "batch": 4,
+      "repetition": 1,
+      "order": [
+        "python",
+        "native"
+      ],
+      "backend": "python",
+      "seconds": 0.36415635599996676,
+      "games": 4,
+      "positions": 40,
+      "games_per_second": 10.984292692121416,
+      "trajectory_sha256": "67a29bc4af2805c7ab79ef322b75c8960c5810c35c982f0f57d98029c5e9a1fd"
+    },
+    {
+      "batch": 4,
+      "repetition": 1,
+      "order": [
+        "python",
+        "native"
+      ],
+      "backend": "native",
+      "seconds": 0.3070275679997394,
+      "games": 4,
+      "positions": 40,
+      "games_per_second": 13.028146058869199,
+      "trajectory_sha256": "67a29bc4af2805c7ab79ef322b75c8960c5810c35c982f0f57d98029c5e9a1fd"
+    },
+    {
+      "batch": 4,
+      "repetition": 2,
+      "order": [
+        "native",
+        "python"
+      ],
+      "backend": "native",
+      "seconds": 0.3082895570000801,
+      "games": 4,
+      "positions": 40,
+      "games_per_second": 12.974815102150739,
+      "trajectory_sha256": "67a29bc4af2805c7ab79ef322b75c8960c5810c35c982f0f57d98029c5e9a1fd"
+    },
+    {
+      "batch": 4,
+      "repetition": 2,
+      "order": [
+        "native",
+        "python"
+      ],
+      "backend": "python",
+      "seconds": 0.3295509940003285,
+      "games": 4,
+      "positions": 40,
+      "games_per_second": 12.137727006813437,
+      "trajectory_sha256": "67a29bc4af2805c7ab79ef322b75c8960c5810c35c982f0f57d98029c5e9a1fd"
+    },
+    {
+      "batch": 4,
+      "repetition": 3,
+      "order": [
+        "python",
+        "native"
+      ],
+      "backend": "python",
+      "seconds": 0.317604140000185,
+      "games": 4,
+      "positions": 40,
+      "games_per_second": 12.594294268323045,
+      "trajectory_sha256": "67a29bc4af2805c7ab79ef322b75c8960c5810c35c982f0f57d98029c5e9a1fd"
+    },
+    {
+      "batch": 4,
+      "repetition": 3,
+      "order": [
+        "python",
+        "native"
+      ],
+      "backend": "native",
+      "seconds": 0.48669189700012794,
+      "games": 4,
+      "positions": 40,
+      "games_per_second": 8.21875199619144,
+      "trajectory_sha256": "67a29bc4af2805c7ab79ef322b75c8960c5810c35c982f0f57d98029c5e9a1fd"
+    },
+    {
+      "batch": 16,
+      "repetition": 1,
+      "order": [
+        "native",
+        "python"
+      ],
+      "backend": "native",
+      "seconds": 0.7089720580001995,
+      "games": 16,
+      "positions": 165,
+      "games_per_second": 22.567885178904326,
+      "trajectory_sha256": "271a7cc726ae0937e0dbfc21fec83b00a3ce2a3677ebb6e30b3f34138ea104c6"
+    },
+    {
+      "batch": 16,
+      "repetition": 1,
+      "order": [
+        "native",
+        "python"
+      ],
+      "backend": "python",
+      "seconds": 0.8304700000003322,
+      "games": 16,
+      "positions": 165,
+      "games_per_second": 19.26619865858321,
+      "trajectory_sha256": "271a7cc726ae0937e0dbfc21fec83b00a3ce2a3677ebb6e30b3f34138ea104c6"
+    },
+    {
+      "batch": 16,
+      "repetition": 2,
+      "order": [
+        "python",
+        "native"
+      ],
+      "backend": "python",
+      "seconds": 1.2322116839995942,
+      "games": 16,
+      "positions": 165,
+      "games_per_second": 12.984781923237524,
+      "trajectory_sha256": "271a7cc726ae0937e0dbfc21fec83b00a3ce2a3677ebb6e30b3f34138ea104c6"
+    },
+    {
+      "batch": 16,
+      "repetition": 2,
+      "order": [
+        "python",
+        "native"
+      ],
+      "backend": "native",
+      "seconds": 0.5419462059999205,
+      "games": 16,
+      "positions": 165,
+      "games_per_second": 29.52322541031378,
+      "trajectory_sha256": "271a7cc726ae0937e0dbfc21fec83b00a3ce2a3677ebb6e30b3f34138ea104c6"
+    },
+    {
+      "batch": 16,
+      "repetition": 3,
+      "order": [
+        "native",
+        "python"
+      ],
+      "backend": "native",
+      "seconds": 0.6326567900000555,
+      "games": 16,
+      "positions": 165,
+      "games_per_second": 25.290173523623444,
+      "trajectory_sha256": "271a7cc726ae0937e0dbfc21fec83b00a3ce2a3677ebb6e30b3f34138ea104c6"
+    },
+    {
+      "batch": 16,
+      "repetition": 3,
+      "order": [
+        "native",
+        "python"
+      ],
+      "backend": "python",
+      "seconds": 1.2377631849999489,
+      "games": 16,
+      "positions": 165,
+      "games_per_second": 12.92654377985936,
+      "trajectory_sha256": "271a7cc726ae0937e0dbfc21fec83b00a3ce2a3677ebb6e30b3f34138ea104c6"
+    },
+    {
+      "batch": 32,
+      "repetition": 1,
+      "order": [
+        "python",
+        "native"
+      ],
+      "backend": "python",
+      "seconds": 1.928165139000157,
+      "games": 32,
+      "positions": 335,
+      "games_per_second": 16.59608886850505,
+      "trajectory_sha256": "19cea9d7fbba17425d600935051a4dcfd5c7b50f7d18bc5cd0c3c3929352193b"
+    },
+    {
+      "batch": 32,
+      "repetition": 1,
+      "order": [
+        "python",
+        "native"
+      ],
+      "backend": "native",
+      "seconds": 0.8514157509998768,
+      "games": 32,
+      "positions": 335,
+      "games_per_second": 37.584458547331515,
+      "trajectory_sha256": "19cea9d7fbba17425d600935051a4dcfd5c7b50f7d18bc5cd0c3c3929352193b"
+    },
+    {
+      "batch": 32,
+      "repetition": 2,
+      "order": [
+        "native",
+        "python"
+      ],
+      "backend": "native",
+      "seconds": 0.981607411999903,
+      "games": 32,
+      "positions": 335,
+      "games_per_second": 32.59959084335354,
+      "trajectory_sha256": "19cea9d7fbba17425d600935051a4dcfd5c7b50f7d18bc5cd0c3c3929352193b"
+    },
+    {
+      "batch": 32,
+      "repetition": 2,
+      "order": [
+        "native",
+        "python"
+      ],
+      "backend": "python",
+      "seconds": 2.130329479000011,
+      "games": 32,
+      "positions": 335,
+      "games_per_second": 15.021150632070766,
+      "trajectory_sha256": "19cea9d7fbba17425d600935051a4dcfd5c7b50f7d18bc5cd0c3c3929352193b"
+    },
+    {
+      "batch": 32,
+      "repetition": 3,
+      "order": [
+        "python",
+        "native"
+      ],
+      "backend": "python",
+      "seconds": 1.9705050550001033,
+      "games": 32,
+      "positions": 335,
+      "games_per_second": 16.239491453625487,
+      "trajectory_sha256": "19cea9d7fbba17425d600935051a4dcfd5c7b50f7d18bc5cd0c3c3929352193b"
+    },
+    {
+      "batch": 32,
+      "repetition": 3,
+      "order": [
+        "python",
+        "native"
+      ],
+      "backend": "native",
+      "seconds": 0.9060134890000882,
+      "games": 32,
+      "positions": 335,
+      "games_per_second": 35.31956244417117,
+      "trajectory_sha256": "19cea9d7fbba17425d600935051a4dcfd5c7b50f7d18bc5cd0c3c3929352193b"
+    }
+  ],
+  "medians": [
+    {
+      "batch": 4,
+      "games_per_second": {
+        "python": 12.137727006813437,
+        "native": 12.974815102150739
+      },
+      "ratio": 1.0689658034710625
+    },
+    {
+      "batch": 16,
+      "games_per_second": {
+        "python": 12.984781923237524,
+        "native": 25.290173523623444
+      },
+      "ratio": 1.947677956636625
+    },
+    {
+      "batch": 32,
+      "games_per_second": {
+        "python": 16.239491453625487,
+        "native": 35.31956244417117
+      },
+      "ratio": 2.174918010519722
+    }
+  ]
+}
