@@ -3,6 +3,7 @@
 import argparse
 import itertools
 import json
+import math
 import random
 import time
 from pathlib import Path
@@ -14,6 +15,7 @@ from .duel import load_model
 from .game import State
 from .native import NativeSearch
 from .search import uniform_evaluator
+from .tactical import ThreatEvaluator, forced_moves
 
 
 def match(first, second, openings, seed):
@@ -59,17 +61,32 @@ def main():
         "--time-ms", type=float, help="Common soft wall-clock budget per move"
     )
     p.add_argument("--alpha-ms", type=float, default=25)
+    p.add_argument(
+        "--compare-threats",
+        action="store_true",
+        help="Duel one model against itself with leaf extensions on one side and a root guard on both",
+    )
     p.add_argument("--pairs", type=int, default=12)
     p.add_argument("--seed", type=int, default=91283)
-    p.add_argument("--output", default="experiments/tournament.json")
+    p.add_argument("--output")
     a = p.parse_args()
-    if a.pairs < 1 or (a.time_ms is not None and a.time_ms <= 0):
+    if a.output is None:
+        a.output = (
+            "experiments/threat_duel.json"
+            if a.compare_threats
+            else "experiments/tournament.json"
+        )
+    if a.compare_threats and len(a.models) != 1:
+        p.error("--compare-threats requires one checkpoint")
+    if a.pairs < 1 or (
+        a.time_ms is not None and (not math.isfinite(a.time_ms) or a.time_ms <= 0)
+    ):
         p.error("Positive pairs and time budget required")
     rng = random.Random(a.seed)
     native = NativeSearch()
     models = [load_model(path) for path in a.models]
     size = models[0].size
-    k = 4 if size == 5 else 5
+    k = {3: 3, 5: 4}.get(size, 5)
     if any(m.size != size for m in models):
         p.error("Model sizes differ")
     openings = []
@@ -81,6 +98,10 @@ def main():
 
     def search_agent(evaluate):
         def choose(s):
+            if a.compare_threats:
+                moves = forced_moves(s)
+                if moves:
+                    return moves[0]
             pi = native(
                 s,
                 evaluate,
@@ -91,18 +112,28 @@ def main():
 
         return choose
 
-    agents = {f"cnn_{i}": search_agent(m.evaluate) for i, m in enumerate(models)}
-    agents["rollout"] = search_agent(uniform_evaluator(random.Random(a.seed + 1)))
-    agents["alpha_beta"] = AlphaBeta(
-        depth=8, time_ms=a.time_ms if a.time_ms is not None else a.alpha_ms
-    ).choose
+    if a.compare_threats:
+        model = models[0]
+        agents = {
+            "threats": search_agent(ThreatEvaluator(model).evaluate),
+            "root_guard": search_agent(model.evaluate),
+        }
+        # Warm up both evaluators outside the timed tournament.
+        for agent in agents.values():
+            agent(State(size, k))
+    else:
+        agents = {f"cnn_{i}": search_agent(m.evaluate) for i, m in enumerate(models)}
+        agents["rollout"] = search_agent(uniform_evaluator(random.Random(a.seed + 1)))
+        agents["alpha_beta"] = AlphaBeta(
+            depth=8, time_ms=a.time_ms if a.time_ms is not None else a.alpha_ms
+        ).choose
     rows = []
     for (n, f), (m, g) in itertools.combinations(agents.items(), 2):
         row = {"first": n, "second": m, **match(f, g, openings, a.seed)}
         rows.append(row)
         print(json.dumps(row), flush=True)
     Path(a.output).write_text(
-        json.dumps({"config": vars(a), "results": rows}, indent=2)
+        json.dumps({"config": vars(a), "results": rows}, indent=2) + "\n"
     )
 
 
