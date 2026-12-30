@@ -13,6 +13,23 @@ class DemoTests(unittest.TestCase):
         self.assertEqual(sum(result["visit_counts"].values()), 8)
         self.assertIsNone(analyze(Model(5), [12], 8, agent="policy")["visit_counts"])
 
+    def test_tactical_agent_reports_only_real_visits(self):
+        model = Model(5)
+        normal = analyze(model, [12], 8, agent="tactical")
+        self.assertEqual(sum(normal["visit_counts"].values()), 8)
+        self.assertNotIn("tactic", normal)
+        for moves, expected in [
+            ([0, 5, 1, 6, 2], "Block"),
+            ([0, 5, 1, 6, 2, 7], "Win"),
+        ]:
+            result = analyze(model, moves, 8, agent="tactical", search_fn=None)
+            self.assertEqual(result["move"], 3)
+            self.assertEqual(result["tactic"], expected)
+            self.assertIsNone(result["visit_counts"])
+            self.assertEqual(
+                result["policy"], analyze(model, moves, 8, "policy")["policy"]
+            )
+
     def test_bad_history(self):
         with self.assertRaises(ValueError):
             analyze(Model(5), [12, 12], 8)

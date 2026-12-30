@@ -10,6 +10,7 @@ from pathlib import Path
 from .duel import load_model
 from .game import State
 from .search import search, uniform_evaluator
+from .tactical import ThreatEvaluator, forced_moves
 
 
 def analyze(model, moves, budget, agent="trained", seed=42, search_fn=search):
@@ -33,8 +34,18 @@ def analyze(model, moves, budget, agent="trained", seed=42, search_fn=search):
         return result
     start = time.perf_counter()
     policy, value = model.evaluate(s)
+    searched = agent in ("trained", "rollout")
     if agent == "trained":
         pi = search_fn(s, model.evaluate, budget)
+    elif agent == "tactical":
+        forced = forced_moves(s)
+        if forced:
+            move = forced[0]
+            result["tactic"] = "Win" if s.play(move).outcome() == s.player else "Block"
+            pi = {a: float(a == move) for a in s.legal()}
+        else:
+            searched = True
+            pi = search_fn(s, ThreatEvaluator(model).evaluate, budget)
     elif agent == "rollout":
         pi = search_fn(s, uniform_evaluator(random.Random(seed)), budget)
     elif agent == "alpha":
@@ -51,9 +62,7 @@ def analyze(model, moves, budget, agent="trained", seed=42, search_fn=search):
             "policy": policy,
             "visits": pi,
             "visit_counts": (
-                {a: round(p * budget) for a, p in pi.items()}
-                if agent in ("trained", "rollout")
-                else None
+                {a: round(p * budget) for a, p in pi.items()} if searched else None
             ),
             "value": value,
             "move": max(pi, key=pi.get),
