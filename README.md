@@ -44,8 +44,8 @@ without expert move labels.
 ## Project status
 
 The latest Windows CPU run completed 20 training iterations (1,280 games).
-All 41 tests passed locally, including native search parity and checkpoint
-resume. These are local results, not a claim that GitHub Actions has passed.
+The [test suite](tests) covers native search parity, checkpoint resume and
+the tactical evaluator on all 4,520 reachable live 3×3 boards.
 
 | Backend | Validation status |
 | --- | --- |
@@ -84,9 +84,11 @@ python -m pip install -r requirements-torch.txt
 python -m selfplay.demo
 ```
 
-Open [localhost:8765](http://127.0.0.1:8765). Play against the learned
-CNN, rollout search, or policy-only agent. Inspect the network's estimated value,
-search budget, inference time and move distributions.
+Open [localhost:8765](http://127.0.0.1:8765). Choose **CNN + tactical PUCT**
+to try forcing-line evaluation. A direct win or block is labeled next to the
+recommended move and has no simulated visits. The value and raw policy still
+come from the original network. The default agent remains the trained CNN
+with ordinary PUCT.
 
 The default demo uses the original checkpoint in `experiments/native_gated`.
 To select the latest Windows CPU checkpoint:
@@ -131,6 +133,21 @@ current player's perspective. PUCT refines the policy using search, and
 the resulting normalized visit counts become soft training targets.
 
 ## Results
+
+### Does looking past forced blocks help?
+
+The [forcing-line experiment](experiments/forcing_lines/README.md) held the
+network and root tactics fixed. At 32 simulations, checking threats inside
+PUCT scored 64.79% over 1,200 games covering all 600 two-move openings on 5×5
+with colors swapped. The median time for a batch of those openings rose from
+1.51 to 1.97 seconds. Under a soft 5 ms search budget, the extended agent
+scored 54.38% and 52.38% in two runs on the same sampled openings.
+
+On 3×3, the same change corrected 129 move choices and regressed one at 32
+simulations over 467 positions with a meaningful decision and no root tactic.
+The report includes both examples, raw outcomes and reproduction commands.
+
+### Earlier training experiments
 
 The figure and original tables below describe the earlier experiments.
 The separate [Windows CPU report](experiments/windows_cpu/README.md) contains
@@ -269,6 +286,13 @@ The result motivates stronger search rather than claims of optimal play.
 The tournament tool reports paired bootstrap intervals and latency
 percentiles. Its timing is host-dependent and the time target is soft.
 
+The tournament reads `size` and `k` (the winning line length) from the
+`config.json` next to each checkpoint. It checks the board size against the
+weights and rejects incompatible rules before play. For a checkpoint copied
+without its training configuration, supply the original line length with
+`--k`. An explicit value must agree with every available training config.
+The output JSON records the resolved `config.size` and `config.k`.
+
 ```sh
 python -m selfplay.tournament --models experiments/native_gated/best.pt experiments/mixed/best.pt --pairs 8 --budget 64 --alpha-ms 25
 ```
@@ -291,8 +315,8 @@ with `--size 9 --k 5 --device cuda` on a CUDA-capable host.
 Artifacts: [mixed](experiments/mixed), [fixed](experiments/fixed60),
 [tournament](experiments/tournament.json), [larger board](experiments/9x9_extended).
 The local arena now includes alpha-beta and uses native search when built.
-An optional tactical guard is available as a separate rule-based module;
-it must not be conflated with learned performance.
+The optional [tactical evaluator](selfplay/tactical.py) uses game rules during
+inference. The original training and evaluation runs below did not use it.
 
 ### Matched wall-clock tournament
 

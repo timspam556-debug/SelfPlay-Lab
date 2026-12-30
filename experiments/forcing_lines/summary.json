@@ -1,0 +1,167 @@
+{
+  "checkpoints": {
+    "experiments/augmented/latest.npz": "11cf7b9d410c2428aca1612439a90382bca2ff63d2922bd07a1c4c08a0628d66",
+    "experiments/windows_cpu/best.pt": "084b49bf4025c93b0eb61d4c7e977df6fde57309b8c843fce416d967347e0978"
+  },
+  "python": "3.14.0",
+  "numpy": "2.5.2",
+  "torch": "2.15.0+cpu",
+  "results": [
+    {
+      "simulations": 8,
+      "oracle": {
+        "positions": 467,
+        "both": 239,
+        "root_only": 16,
+        "threats_only": 107,
+        "neither": 105
+      },
+      "arena": {
+        "pairs": 600,
+        "wins": 594,
+        "draws": 50,
+        "losses": 556,
+        "score": 0.5158333333333334,
+        "root_network_positions": 36729,
+        "threats_network_positions": 26212,
+        "arena_seconds": 4.261,
+        "opening_batch_ms": [
+          {
+            "first": "root",
+            "root": 252.317,
+            "threats": 354.965
+          },
+          {
+            "first": "threats",
+            "threats": 420.413,
+            "root": 266.674
+          },
+          {
+            "first": "root",
+            "root": 247.974,
+            "threats": 333.617
+          },
+          {
+            "first": "threats",
+            "threats": 322.888,
+            "root": 232.839
+          },
+          {
+            "first": "root",
+            "root": 250.012,
+            "threats": 338.44
+          },
+          {
+            "first": "threats",
+            "threats": 335.419,
+            "root": 269.937
+          }
+        ]
+      }
+    },
+    {
+      "simulations": 16,
+      "oracle": {
+        "positions": 467,
+        "both": 270,
+        "root_only": 8,
+        "threats_only": 151,
+        "neither": 38
+      },
+      "arena": {
+        "pairs": 600,
+        "wins": 643,
+        "draws": 76,
+        "losses": 481,
+        "score": 0.5675,
+        "root_network_positions": 76162,
+        "threats_network_positions": 54998,
+        "arena_seconds": 8.635,
+        "opening_batch_ms": [
+          {
+            "first": "root",
+            "root": 579.303,
+            "threats": 809.029
+          },
+          {
+            "first": "threats",
+            "threats": 827.138,
+            "root": 563.191
+          },
+          {
+            "first": "root",
+            "root": 635.462,
+            "threats": 839.214
+          },
+          {
+            "first": "threats",
+            "threats": 799.344,
+            "root": 562.941
+          },
+          {
+            "first": "root",
+            "root": 577.383,
+            "threats": 643.842
+          },
+          {
+            "first": "threats",
+            "threats": 712.986,
+            "root": 554.379
+          }
+        ]
+      }
+    },
+    {
+      "simulations": 32,
+      "oracle": {
+        "positions": 467,
+        "both": 332,
+        "root_only": 1,
+        "threats_only": 129,
+        "neither": 5
+      },
+      "arena": {
+        "pairs": 600,
+        "wins": 675,
+        "draws": 205,
+        "losses": 320,
+        "score": 0.6479166666666667,
+        "root_network_positions": 189160,
+        "threats_network_positions": 148605,
+        "arena_seconds": 26.175,
+        "opening_batch_ms": [
+          {
+            "first": "root",
+            "root": 1140.657,
+            "threats": 1816.406
+          },
+          {
+            "first": "threats",
+            "threats": 1963.742,
+            "root": 1550.756
+          },
+          {
+            "first": "root",
+            "root": 1528.708,
+            "threats": 2043.673
+          },
+          {
+            "first": "threats",
+            "threats": 1978.513,
+            "root": 1503.08
+          },
+          {
+            "first": "root",
+            "root": 1508.628,
+            "threats": 2033.86
+          },
+          {
+            "first": "threats",
+            "threats": 1920.657,
+            "root": 1432.654
+          }
+        ]
+      }
+    }
+  ]
+}

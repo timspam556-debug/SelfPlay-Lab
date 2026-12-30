@@ -64,4 +64,13 @@ async function waitReady(){for(let i=0;i<200;i++){if(!state().busy&&state().resu
   assert.ok(el('board').children[state().moves[0]].disabled);
   assert.equal(Object.values(state().result.visit_counts).reduce((a,b)=>a+b,0),8);
   console.log('PASS restart, side selection, occupied cell guard, root counts');
+  el('agent').value='tactical';
+  vm.runInContext('moves=[0,5,1,6,2]',sandbox);
+  el('agent').onchange(); await waitReady();
+  assert.equal(state().result.move,3);
+  assert.equal(state().result.visit_counts,null);
+  assert.equal(el('best').textContent,'Block · D1');
+  el('reset').onclick(); await waitReady();
+  assert.equal(Object.values(state().result.visit_counts).reduce((a,b)=>a+b,0),8);
+  console.log('PASS tactical shortcut and normal search after reset');
 })().catch(err=>{console.error(err);process.exitCode=1;});
