@@ -286,6 +286,13 @@ The result motivates stronger search rather than claims of optimal play.
 The tournament tool reports paired bootstrap intervals and latency
 percentiles. Its timing is host-dependent and the time target is soft.
 
+The tournament reads `size` and `k` (the winning line length) from the
+`config.json` next to each checkpoint. It checks the board size against the
+weights and rejects incompatible rules before play. For a checkpoint copied
+without its training configuration, supply the original line length with
+`--k`. An explicit value must agree with every available training config.
+The output JSON records the resolved `config.size` and `config.k`.
+
 ```sh
 python -m selfplay.tournament --models experiments/native_gated/best.pt experiments/mixed/best.pt --pairs 8 --budget 64 --alpha-ms 25
 ```

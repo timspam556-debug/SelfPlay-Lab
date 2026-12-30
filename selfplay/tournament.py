@@ -18,6 +18,41 @@ from .search import uniform_evaluator
 from .tactical import ThreatEvaluator, forced_moves
 
 
+def tournament_rules(paths, models, requested_k):
+    """Resolve one ruleset shared by every checkpoint before playing a move."""
+    size = models[0].size
+    k = requested_k
+    for path, model in zip(paths, models, strict=True):
+        if model.size != size:
+            raise ValueError(f"{path}: checkpoint board sizes differ")
+        config = Path(path).with_name("config.json")
+        try:
+            metadata = json.loads(config.read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            if requested_k is None:
+                raise ValueError(
+                    f"{config} missing, specify --k for detached weights"
+                ) from None
+            continue
+        except (OSError, ValueError) as exc:
+            raise ValueError(f"Cannot read {config}: {exc}") from exc
+
+        if not isinstance(metadata, dict) or type(metadata.get("size")) is not int:
+            raise ValueError(f"{config}: expected an integer board size")
+        if metadata["size"] != size:
+            raise ValueError(f"{config}: size does not match checkpoint size {size}")
+        trained_k = metadata.get("k")
+        if type(trained_k) is not int or not 2 <= trained_k <= size:
+            raise ValueError(f"{config}: expected an integer k in [2, {size}]")
+        if k is not None and k != trained_k:
+            raise ValueError(f"{config}: trained with k={trained_k}, expected k={k}")
+        k = trained_k
+
+    # Validate detached checkpoints against the same constraints as training.
+    State(size, k)
+    return size, k
+
+
 def match(first, second, openings, seed):
     scores = []
     outcomes = []
@@ -56,6 +91,11 @@ def match(first, second, openings, seed):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--models", nargs="+", default=["experiments/native_gated/best.pt"])
+    p.add_argument(
+        "--k",
+        type=int,
+        help="Line length for detached weights. Must match any training config.",
+    )
     p.add_argument("--budget", type=int, default=64)
     p.add_argument(
         "--time-ms", type=float, help="Common soft wall-clock budget per move"
@@ -83,12 +123,13 @@ def main():
     ):
         p.error("Positive pairs and time budget required")
     rng = random.Random(a.seed)
-    native = NativeSearch()
     models = [load_model(path) for path in a.models]
-    size = models[0].size
-    k = {3: 3, 5: 4}.get(size, 5)
-    if any(m.size != size for m in models):
-        p.error("Model sizes differ")
+    try:
+        size, k = tournament_rules(a.models, models, a.k)
+    except ValueError as exc:
+        p.error(str(exc))
+    a.size, a.k = size, k
+    native = NativeSearch()
     openings = []
     for _ in range(a.pairs):
         s = State(size, k)
@@ -132,9 +173,9 @@ def main():
         row = {"first": n, "second": m, **match(f, g, openings, a.seed)}
         rows.append(row)
         print(json.dumps(row), flush=True)
-    Path(a.output).write_text(
-        json.dumps({"config": vars(a), "results": rows}, indent=2) + "\n"
-    )
+    output = Path(a.output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps({"config": vars(a), "results": rows}, indent=2) + "\n")
 
 
 if __name__ == "__main__":
